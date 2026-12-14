@@ -1,507 +1,530 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ninja (@NINJA____1)</title>
-  <meta name="description" content="Ninja (@NINJA____1) — AI & Tech on X. 2.74M views in the last 90 days." />
-  <link rel="icon" type="image/jpeg" href="pfp.jpg" />
-  <link rel="apple-touch-icon" href="pfp.jpg" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
-          }
-        }
-      }
-    };
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    html { scroll-behavior: smooth; }
-    section[id] { scroll-margin-top: 84px; }
-    .tabular { font-variant-numeric: tabular-nums; }
-    .card-hover { transition: border-color 0.15s ease, transform 0.15s ease; }
-    .card-hover:hover { transform: translateY(-2px); }
-    .bar-col { transition: opacity 0.15s ease; cursor: pointer; }
-    .bar-col:hover { opacity: 0.85; }
-  </style>
-  <script>
-    (function () {
-      const saved = localStorage.getItem('ninja-theme');
-      if (saved === 'light') {
-        document.documentElement.classList.remove('dark');
-      } else {
-        document.documentElement.classList.add('dark');
-      }
-    })();
-  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NINJA (@NINJA____1) — AI &amp; Tech Media Kit on X</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body class="antialiased bg-zinc-50 text-zinc-900 dark:bg-[#09090b] dark:text-zinc-50 transition-colors duration-200">
+<body id="top">
+  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="hero-aura" aria-hidden="true"></div>
 
-  <!-- Navbar -->
-  <header class="sticky top-0 z-50 backdrop-blur-xl bg-white/85 dark:bg-[#09090b]/85 border-b border-zinc-200 dark:border-zinc-800/80">
-    <div class="max-w-5xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between">
-      <a href="#top" data-scroll="top" class="font-bold tracking-tight flex items-center gap-2.5 text-sm">
-        <img src="pfp.jpg" onerror="this.src='https://pbs.twimg.com/profile_images/2108659527189151744/mIBIAAr2_400x400.jpg'" alt="Ninja" class="w-6 h-6 rounded-full object-cover" />
+  <!-- Floating Sticky Pill Navbar -->
+  <header class="nav-wrap">
+    <nav class="floating-nav" aria-label="Primary navigation">
+      <a class="brand-wordmark" href="#top">
+        <img class="wordmark-o" src="https://ninjaatech.pages.dev/pfp.jpg" alt="Ninja">
         <span>NINJA</span>
+        <span class="mono-tag">@NINJA____1</span>
       </a>
 
-      <nav class="flex items-center gap-4 sm:gap-6 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
-        <a href="#reach" data-scroll="reach" class="hover:text-zinc-950 dark:hover:text-white transition-colors">Reach</a>
-        <a href="#numbers" data-scroll="numbers" class="hover:text-zinc-950 dark:hover:text-white transition-colors">Numbers</a>
-        <a href="#collabs" data-scroll="collabs" class="hover:text-zinc-950 dark:hover:text-white transition-colors">Collabs</a>
-        <a href="#pricing" data-scroll="pricing" class="hover:text-zinc-950 dark:hover:text-white transition-colors">Pricing</a>
-        <a href="#contact" data-scroll="contact" class="hidden sm:inline-block hover:text-zinc-950 dark:hover:text-white transition-colors">Contact</a>
+      <button type="button" id="menu-toggle" class="btn btn-ghost menu-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
 
-        <button id="theme-toggle" type="button" aria-label="Toggle theme" class="p-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors">
-          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <div id="nav-links" class="nav-links">
+        <a href="#stats" class="nav-link is-active">Results</a>
+        <a href="#audience" class="nav-link">Audience</a>
+        <a href="#brands" class="nav-link">Brands</a>
+        <a href="#work" class="nav-link">My work</a>
+        <a href="#pricing" class="nav-link">Pricing</a>
+        <a href="#how" class="nav-link">How it works</a>
+      </div>
+
+      <div class="nav-ctas">
+        <button type="button" id="theme-toggle" class="btn btn-ghost theme-btn" aria-label="Toggle dark mode" title="Toggle light/dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
           </svg>
-          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         </button>
-      </nav>
-    </div>
+        <a href="mailto:syedkaifali21@gmail.com?subject=Sponsored%20post%20enquiry" class="btn btn-ghost nav-email">Email</a>
+        <a href="https://x.com/messages/compose?recipient_id=1923780920638603264" target="_blank" rel="noopener noreferrer" class="btn btn-dark">
+          DM on X <span class="arrow-badge">↗</span>
+        </a>
+      </div>
+    </nav>
   </header>
 
-  <main id="top" class="max-w-5xl mx-auto px-5 sm:px-8 py-8 sm:py-10 space-y-16">
+  <main class="container">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-copy reveal is-visible">
+        <div class="kicker-row">
+          <span class="kicker">AI &amp; TECH DISTRIBUTION ON X</span>
+          <span class="avail-pill"><span class="green-dot"></span> Open for Dec · 24h turnaround</span>
+        </div>
+        <h1>
+          Your AI launch deserves <span class="italic-accent">real distribution</span>
+        </h1>
+        <p class="hero-intro">
+          I'm <strong>NINJA</strong> (<a href="https://x.com/NINJA____1" target="_blank" rel="noopener noreferrer">@NINJA____1</a>), an AI &amp; devtools creator on X. I partner with AI labs, agent platforms, and SaaS teams on high-signal sponsored posts.
+        </p>
 
-    <!-- Profile + Big Numbers -->
-    <section class="rounded-3xl overflow-hidden bg-white dark:bg-[#111114] border border-zinc-200 dark:border-zinc-800/90">
-      <!-- Banner -->
-      <div class="h-40 sm:h-52 w-full bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800/80 overflow-hidden">
-        <img src="banner.jpg" onerror="this.src='https://pbs.twimg.com/profile_banners/1923780920638603264/1795711091/1500x500'" alt="Ninja Banner" class="w-full h-full object-cover" />
-      </div>
-
-      <div class="px-6 sm:px-10 pb-9">
-        <!-- PFP + Links -->
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between -mt-14 sm:-mt-16 mb-5 gap-4 relative z-10">
-          <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl bg-zinc-950 border-4 border-white dark:border-[#111114] overflow-hidden shadow-xl">
-            <img src="pfp.jpg" onerror="this.src='https://pbs.twimg.com/profile_images/2108659527189151744/mIBIAAr2_400x400.jpg'" alt="Ninja" class="w-full h-full object-cover" />
-          </div>
-          <div class="flex flex-wrap items-center gap-2.5">
-            <a href="https://x.com/messages/compose?recipient_id=1923780920638603264" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 font-semibold text-sm hover:opacity-90 transition-opacity">
-              DM on X
-            </a>
-            <a href="https://t.me/ninjaInTech" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-sm font-medium hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors">
-              Telegram
-            </a>
-            <a href="mailto:syedkaifali21@gmail.com" class="px-4 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-sm font-medium hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors">
-              Email
-            </a>
-          </div>
+        <div class="hero-actions">
+          <a href="https://x.com/messages/compose?recipient_id=1923780920638603264" target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-lg">
+            DM me on X <span class="arrow-badge">↗</span>
+          </a>
+          <a href="https://t.me/ninjaInTech" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-lg">Telegram</a>
+          <button type="button" id="copy-handle-btn" class="btn btn-ghost btn-lg" data-copy="@NINJA____1">Copy @NINJA____1</button>
+          <a href="#pricing" class="btn btn-ghost btn-lg">See rates ↓</a>
         </div>
 
-        <!-- Name & Minimal Bio -->
-        <div class="space-y-3">
-          <div class="flex items-center gap-2 flex-wrap">
-            <h1 class="text-3xl font-bold tracking-tight">Ninja</h1>
-            <svg class="w-5 h-5 text-sky-500" viewBox="0 0 24 24" fill="currentColor" aria-label="Verified">
-              <path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5a.749.749 0 0 1-1.041.208l-.115-.094-2.415-2.415a.749.749 0 1 1 1.06-1.06l1.77 1.767 3.825-5.74a.75.75 0 0 1 1.04-.208c.345.23.44.697.21 1.042z"/>
-            </svg>
-            <a href="https://x.com/NINJA____1" target="_blank" rel="noopener" class="text-zinc-500 dark:text-zinc-400 font-mono text-sm hover:underline">@NINJA____1</a>
+        <div class="collab-strip">
+          <div class="avatar-stack">
+            <img src="https://pbs.twimg.com/profile_images/1598067257686589461/AD42H4RC_200x200.jpg" alt="LIFE">
+            <img src="https://pbs.twimg.com/profile_images/1792661411102863360/fzzB7K-f_200x200.png" alt="Google Labs">
+            <img src="https://pbs.twimg.com/profile_images/2130760619338956800/pgJULEJ1_200x200.jpg" alt="UncensoredTokens">
+            <img src="https://pbs.twimg.com/profile_images/2126003836783357952/shnyhK2g_200x200.png" alt="Lutheos">
+            <span class="stack-more">+2</span>
           </div>
-
-          <p class="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base">
-            AI &amp; Tech · DM for work/collab
+          <p>
+            Trusted by AI teams including
+            <a href="https://x.com/NINJA____1/status/2128704424973349030" target="_blank" rel="noopener noreferrer" class="google-link">
+              <span class="g-b">G</span><span class="g-r">o</span><span class="g-y">o</span><span class="g-b">g</span><span class="g-g">l</span><span class="g-r">e</span> Labs ↗
+            </a>
           </p>
+        </div>
+      </div>
 
-          <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
-            <div class="flex flex-wrap gap-2 text-xs text-zinc-600 dark:text-zinc-300">
-              <span class="px-3 py-1 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">AI</span>
-              <span class="px-3 py-1 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">DevTools</span>
-              <span class="px-3 py-1 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">SaaS</span>
-              <span class="px-3 py-1 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">Tech</span>
-            </div>
+      <!-- Right Media Kit Snapshot Card -->
+      <div class="hero-visual reveal is-visible">
+        <aside class="media-kit-card">
+          <div class="kit-top">
+            <span class="kit-badge">VERIFIED MEDIA KIT · 90D</span>
+            <a href="https://x.com/NINJA____1" target="_blank" rel="noopener noreferrer" class="x-icon-btn" aria-label="Open @NINJA____1 on X">𝕏</a>
+          </div>
 
-            <a href="#collabs" data-scroll="collabs" class="flex items-center gap-2.5 text-xs text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">
-              <div class="flex -space-x-2">
-                <img src="https://pbs.twimg.com/profile_images/1598067257686589461/AD42H4RC_200x200.jpg" alt="LIFE" class="w-6 h-6 rounded-full border-2 border-white dark:border-[#111114] object-cover bg-black" />
-                <img src="https://pbs.twimg.com/profile_images/1792661411102863360/fzzB7K-f_200x200.png" alt="Google Labs" class="w-6 h-6 rounded-full border-2 border-white dark:border-[#111114] object-cover bg-white" />
-                <img src="https://pbs.twimg.com/profile_images/2130760619338956800/pgJULEJ1_200x200.jpg" alt="UncensoredTokens" class="w-6 h-6 rounded-full border-2 border-white dark:border-[#111114] object-cover bg-zinc-900" />
-                <img src="https://pbs.twimg.com/profile_images/2126003836783357952/shnyhK2g_200x200.png" alt="Lutheos" class="w-6 h-6 rounded-full border-2 border-white dark:border-[#111114] object-cover bg-zinc-900" />
-                <span class="w-6 h-6 rounded-full border-2 border-white dark:border-[#111114] bg-zinc-800 text-white text-[9px] font-bold flex items-center justify-center">+2</span>
+          <div class="kit-profile">
+            <img src="https://ninjaatech.pages.dev/pfp.jpg" alt="Ninja (@NINJA____1)" class="kit-avatar">
+            <div class="kit-identity">
+              <div class="kit-name-row">
+                <strong>NINJA</strong>
+                <span class="verified-dot" title="Verified on X" aria-label="Verified">✓</span>
               </div>
-              <span>Collabs</span>
-            </a>
+              <span class="kit-handle">@NINJA____1 · AI &amp; DevTools</span>
+            </div>
+            <button type="button" class="kit-copy-email" data-copy="syedkaifali21@gmail.com" title="Copy email">Copy Email</button>
           </div>
-        </div>
 
-        <!-- BIG NUMBERS -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 mt-8 pt-8 border-t border-zinc-200 dark:border-zinc-800/80">
-          <div class="space-y-1.5">
-            <div class="text-xs text-zinc-500 dark:text-zinc-400">3-month views</div>
-            <div class="text-4xl sm:text-5xl font-black tracking-tight tabular">2.74M</div>
+          <div class="kit-spark-panel">
+            <div class="kit-spark-head">
+              <div>
+                <span class="spark-label">90-DAY IMPRESSIONS</span>
+                <strong class="spark-value">2.74M</strong>
+              </div>
+              <span class="spark-delta">+630.5K peak day</span>
+            </div>
+            <svg class="hero-sparkline" viewBox="0 0 320 74" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="emeraldFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#10b981" stop-opacity="0.32"></stop>
+                  <stop offset="100%" stop-color="#10b981" stop-opacity="0"></stop>
+                </linearGradient>
+              </defs>
+              <path d="M2,64 L40,58 L78,52 L116,44 L154,48 L192,26 L230,8 L268,28 L318,16 L318,74 L2,74 Z" fill="url(#emeraldFill)"></path>
+              <polyline fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="2,64 40,58 78,52 116,44 154,48 192,26 230,8 268,28 318,16"></polyline>
+              <circle cx="230" cy="8" r="4" fill="#34d399"></circle>
+            </svg>
           </div>
-          <div class="space-y-1.5">
-            <div class="text-xs text-zinc-500 dark:text-zinc-400">Peak day</div>
-            <div class="text-4xl sm:text-5xl font-black tracking-tight tabular text-emerald-600 dark:text-emerald-400">630.5K</div>
+
+          <div class="portrait-stats">
+            <div><strong>3.8K</strong><span>Followers</span></div>
+            <div><strong>22.0K</strong><span>Avg / post</span></div>
+            <div><strong>1.65%</strong><span>Engagement</span></div>
           </div>
-          <div class="space-y-1.5">
-            <div class="text-xs text-zinc-500 dark:text-zinc-400">Avg / post</div>
-            <div class="text-4xl sm:text-5xl font-black tracking-tight tabular">22.0K</div>
-          </div>
-          <div class="space-y-1.5">
-            <div class="text-xs text-zinc-500 dark:text-zinc-400">Followers</div>
-            <div class="text-4xl sm:text-5xl font-black tracking-tight tabular">3,428</div>
-          </div>
-        </div>
+        </aside>
       </div>
     </section>
 
-    <!-- Reach Chart -->
-    <section id="reach" class="space-y-5">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-        <div>
-          <h2 class="text-2xl font-bold tracking-tight">Last 3 months</h2>
-          <p class="text-sm text-zinc-500 dark:text-zinc-400 mt-1">Sep 12 – Dec 10, 2026</p>
-        </div>
-        <div class="text-3xl font-black font-mono tabular">2,744,354 <span class="text-xs font-sans font-normal text-zinc-500">views</span></div>
+    <!-- Results in Numbers -->
+    <section id="stats" class="section reveal">
+      <div class="section-head">
+        <span class="section-kicker">— STATISTICS</span>
+        <h2>Results in <span class="italic-accent">numbers</span></h2>
+        <p>Verified 90-day X Analytics (Sep 12 – Dec 10, 2026) delivered across @NINJA____1.</p>
       </div>
 
-      <div class="rounded-3xl p-6 sm:p-8 bg-white dark:bg-[#111114] border border-zinc-200 dark:border-zinc-800/90">
-        <div class="flex items-center justify-between gap-4 mb-6 text-xs text-zinc-500 dark:text-zinc-400">
-          <span>Weekly views</span>
-          <span id="chart-tooltip" class="font-mono text-emerald-600 dark:text-emerald-400 font-semibold tabular">Oct 31: 1,447,978 views</span>
-        </div>
-        <div id="reach-chart" class="w-full overflow-x-auto"></div>
-      </div>
-    </section>
+      <div class="stats-asymmetric">
+        <article class="cf-card">
+          <div class="cf-card-top">
+            <span class="icon-well well-emerald">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20V10m6 10V4M6 20v-4"/></svg>
+            </span>
+            <div class="mini-bars" aria-hidden="true">
+              <span style="height:40%"></span><span style="height:65%"></span><span style="height:100%"></span><span style="height:55%"></span>
+            </div>
+          </div>
+          <strong class="metric-big mono">125</strong>
+          <p class="metric-title">Posts shipped</p>
+          <span class="metric-sub"><span class="green-dot"></span> +1,637 net followers</span>
+        </article>
 
-    <!-- Pure Numbers Grid -->
-    <section id="numbers" class="space-y-5">
-      <div>
-        <h2 class="text-2xl font-bold tracking-tight">90-Day Numbers</h2>
-        <p class="text-sm text-zinc-500 dark:text-zinc-400 mt-1">X Analytics export (Sep 12 – Dec 10, 2026)</p>
-      </div>
+        <article class="cf-card">
+          <div class="cf-card-top">
+            <span class="icon-well well-slate">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
+            <div class="mini-avatars">
+              <img src="https://pbs.twimg.com/profile_images/1598067257686589461/AD42H4RC_200x200.jpg" alt="">
+              <img src="https://pbs.twimg.com/profile_images/1792661411102863360/fzzB7K-f_200x200.png" alt="">
+              <img src="https://pbs.twimg.com/profile_images/2130760619338956800/pgJULEJ1_200x200.jpg" alt="">
+            </div>
+          </div>
+          <strong class="metric-big mono">6+</strong>
+          <p class="metric-title">Brand partners</p>
+          <span class="metric-sub">AI labs &amp; Web3 tools</span>
+        </article>
 
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-5">
-        <div class="card-hover rounded-2xl p-6 bg-white dark:bg-[#111114] border border-zinc-200 dark:border-zinc-800 space-y-2">
-          <div class="text-xs text-zinc-500 dark:text-zinc-400">Engagements</div>
-          <div class="text-3xl sm:text-4xl font-black font-mono tabular">45,264</div>
-          <div class="text-xs text-zinc-500 font-mono tabular">1.65% rate</div>
-        </div>
-        <div class="card-hover rounded-2xl p-6 bg-white dark:bg-[#111114] border border-zinc-200 dark:border-zinc-800 space-y-2">
-          <div class="text-xs text-zinc-500 dark:text-zinc-400">Bookmarks</div>
-          <div class="text-3xl sm:text-4xl font-black font-mono tabular text-emerald-600 dark:text-emerald-400">17,714</div>
-          <div class="text-xs text-zinc-500 font-mono tabular">39.1% of actions</div>
-        </div>
-        <div class="card-hover rounded-2xl p-6 bg-white dark:bg-[#111114] border border-zinc-200 dark:border-zinc-800 space-y-2">
-          <div class="text-xs text-zinc-500 dark:text-zinc-400">Media views</div>
-          <div class="text-3xl sm:text-4xl font-black font-mono tabular">291.8K</div>
-          <div class="text-xs text-zinc-500 font-mono tabular">140.9K video</div>
-        </div>
-        <div class="card-hover rounded-2xl p-6 bg-white dark:bg-[#111114] border border-zinc-200 dark:border-zinc-800 space-y-2">
-          <div class="text-xs text-zinc-500 dark:text-zinc-400">Likes</div>
-          <div class="text-3xl sm:text-4xl font-black font-mono tabular">20,283</div>
-          <div class="text-xs text-zinc-500 font-mono tabular">1,212 reposts</div>
-        </div>
-        <div class="card-hover rounded-2xl p-6 bg-white dark:bg-[#111114] border border-zinc-200 dark:border-zinc-800 space-y-2">
-          <div class="text-xs text-zinc-500 dark:text-zinc-400">Peak week</div>
-          <div class="text-3xl sm:text-4xl font-black font-mono tabular">1.45M</div>
-          <div class="text-xs text-zinc-500 font-mono tabular">Oct 31</div>
-        </div>
-        <div class="card-hover rounded-2xl p-6 bg-white dark:bg-[#111114] border border-zinc-200 dark:border-zinc-800 space-y-2">
-          <div class="text-xs text-zinc-500 dark:text-zinc-400">Median / day</div>
-          <div class="text-3xl sm:text-4xl font-black font-mono tabular">9,460</div>
-          <div class="text-xs text-zinc-500 font-mono tabular">daily views</div>
-        </div>
-        <div class="card-hover rounded-2xl p-6 bg-white dark:bg-[#111114] border border-zinc-200 dark:border-zinc-800 space-y-2">
-          <div class="text-xs text-zinc-500 dark:text-zinc-400">Profile visits</div>
-          <div class="text-3xl sm:text-4xl font-black font-mono tabular">4,259</div>
-          <div class="text-xs text-zinc-500 font-mono tabular">935 shares</div>
-        </div>
-        <div class="card-hover rounded-2xl p-6 bg-white dark:bg-[#111114] border border-zinc-200 dark:border-zinc-800 space-y-2">
-          <div class="text-xs text-zinc-500 dark:text-zinc-400">Net growth</div>
-          <div class="text-3xl sm:text-4xl font-black font-mono tabular text-emerald-600 dark:text-emerald-400">+1,637</div>
-          <div class="text-xs text-zinc-500 font-mono tabular">125 posts</div>
-        </div>
+        <article class="cf-card cf-card-dark">
+          <div class="cf-card-top">
+            <span class="icon-well well-dark">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </span>
+            <svg class="sparkline" viewBox="0 0 80 28" aria-hidden="true">
+              <polyline fill="none" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" points="2,24 18,20 34,12 52,15 66,6 78,2" />
+            </svg>
+          </div>
+          <strong class="metric-big mono emerald-glow">2.74M</strong>
+          <p class="metric-title">Total views (3M)</p>
+          <span class="metric-sub">45,264 engagements · 17,714 bookmarks</span>
+        </article>
+
+        <article class="cf-card">
+          <div class="cf-card-top">
+            <span class="icon-well well-amber">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </span>
+            <span class="dark-chip mono">Oct 31</span>
+          </div>
+          <strong class="metric-big mono">630.5K</strong>
+          <p class="metric-title">Peak single day</p>
+          <span class="metric-sub">1.45M views in peak week</span>
+        </article>
       </div>
     </section>
 
-    <!-- Past Collabs & 50K+ Viral Posts -->
-    <section id="collabs" class="space-y-8">
-      <div>
-        <h2 class="text-2xl font-bold tracking-tight">Past Collabs</h2>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-        <a href="https://x.com/NINJA____1/status/2131344146476441852" target="_blank" rel="noopener" class="card-hover rounded-2xl p-6 bg-white dark:bg-[#111114] border border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-4">
-          <div class="flex items-center gap-4">
-            <img src="https://pbs.twimg.com/profile_images/1598067257686589461/AD42H4RC_200x200.jpg" alt="LIFE" class="w-11 h-11 rounded-xl object-cover bg-black border border-zinc-200 dark:border-zinc-700" />
-            <div>
-              <div class="font-bold text-sm">LIFE <span class="text-zinc-500 font-mono text-xs font-normal">@LIFE</span></div>
-              <div class="text-xs text-zinc-500 mt-0.5">The Merge · Dec 11</div>
-            </div>
-          </div>
-          <span class="text-sm font-mono font-bold tabular text-emerald-600 dark:text-emerald-400">10.2K views</span>
-        </a>
-
-        <a href="https://x.com/NINJA____1/status/2128704424973349030" target="_blank" rel="noopener" class="card-hover rounded-2xl p-6 bg-white dark:bg-[#111114] border border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-4">
-          <div class="flex items-center gap-4">
-            <img src="https://pbs.twimg.com/profile_images/1792661411102863360/fzzB7K-f_200x200.png" alt="Google Labs" class="w-11 h-11 rounded-xl object-cover bg-white border border-zinc-200 dark:border-zinc-700" />
-            <div>
-              <div class="font-bold text-sm">Google Labs <span class="text-zinc-500 font-mono text-xs font-normal">@GoogleLabs</span></div>
-              <div class="text-xs text-zinc-500 mt-0.5">Pillowfort #ad · Dec 4</div>
-            </div>
-          </div>
-          <span class="text-sm font-mono font-bold tabular text-emerald-600 dark:text-emerald-400">3.6K views</span>
-        </a>
-
-        <a href="https://x.com/NINJA____1/status/2131085909244444700" target="_blank" rel="noopener" class="card-hover rounded-2xl p-6 bg-white dark:bg-[#111114] border border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-4">
-          <div class="flex items-center gap-4">
-            <img src="https://pbs.twimg.com/profile_images/2130760619338956800/pgJULEJ1_200x200.jpg" alt="UncensoredTokens" class="w-11 h-11 rounded-xl object-cover bg-zinc-900 border border-zinc-200 dark:border-zinc-700" />
-            <div>
-              <div class="font-bold text-sm">UncensoredTokens <span class="text-zinc-500 font-mono text-xs font-normal">@UncensoredTokns</span></div>
-              <div class="text-xs text-zinc-500 mt-0.5">Dec 10</div>
-            </div>
-          </div>
-          <span class="text-sm font-mono font-bold tabular">1.0K views</span>
-        </a>
-
-        <a href="https://x.com/NINJA____1/status/2126036900066820396" target="_blank" rel="noopener" class="card-hover rounded-2xl p-6 bg-white dark:bg-[#111114] border border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-4">
-          <div class="flex items-center gap-4">
-            <img src="https://pbs.twimg.com/profile_images/2126003836783357952/shnyhK2g_200x200.png" alt="Lutheos" class="w-11 h-11 rounded-xl object-cover bg-zinc-900 border border-zinc-200 dark:border-zinc-700" />
-            <div>
-              <div class="font-bold text-sm">Lutheos <span class="text-zinc-500 font-mono text-xs font-normal">@uselutheos</span></div>
-              <div class="text-xs text-zinc-500 mt-0.5">Nov 26</div>
-            </div>
-          </div>
-          <span class="text-sm font-mono font-bold tabular">846 views</span>
-        </a>
-
-        <a href="https://x.com/NINJA____1/status/2130302410283536611" target="_blank" rel="noopener" class="card-hover rounded-2xl p-6 bg-white dark:bg-[#111114] border border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-4">
-          <div class="flex items-center gap-4">
-            <div class="w-11 h-11 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 flex items-center justify-center font-bold text-xs">ROS</div>
-            <div>
-              <div class="font-bold text-sm">ROS <span class="text-zinc-500 font-mono text-xs font-normal">@munjiro06</span></div>
-              <div class="text-xs text-zinc-500 mt-0.5">Dec 8</div>
-            </div>
-          </div>
-          <span class="text-sm font-mono font-bold tabular">1.2K views</span>
-        </a>
-
-        <a href="https://x.com/NINJA____1/status/2130913957506609263" target="_blank" rel="noopener" class="card-hover rounded-2xl p-6 bg-white dark:bg-[#111114] border border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-4">
-          <div class="flex items-center gap-4">
-            <div class="w-11 h-11 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 flex items-center justify-center font-bold text-xs">AX</div>
-            <div>
-              <div class="font-bold text-sm">AlphaX <span class="text-zinc-500 font-mono text-xs font-normal">@AlphaX_DEX</span></div>
-              <div class="text-xs text-zinc-500 mt-0.5">Dec 10</div>
-            </div>
-          </div>
-          <span class="text-sm font-mono font-bold tabular">800 views</span>
-        </a>
-      </div>
-
-      <!-- 50K+ Posts -->
-      <div class="space-y-4">
-        <h3 class="text-xl font-bold tracking-tight">50K+ Posts (Last 90 Days)</h3>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <a href="https://x.com/NINJA____1/status/2117178280814219545" target="_blank" rel="noopener" class="card-hover rounded-2xl p-6 bg-white dark:bg-[#111114] border border-zinc-200 dark:border-zinc-800 flex flex-col justify-between gap-5">
-            <p class="text-sm text-zinc-700 dark:text-zinc-200 leading-relaxed">"Claude Code finally gets permanent memory 😳 claude-mem ~(110k stars)"</p>
-            <div class="flex items-center justify-between pt-3 border-t border-zinc-200 dark:border-zinc-800/80 text-xs font-mono tabular">
-              <span class="text-emerald-600 dark:text-emerald-400 font-bold">548.7K views</span>
-              <span class="text-zinc-500">Nov 2</span>
-            </div>
-          </a>
-
-          <a href="https://x.com/NINJA____1/status/2117237048969191884" target="_blank" rel="noopener" class="card-hover rounded-2xl p-6 bg-white dark:bg-[#111114] border border-zinc-200 dark:border-zinc-800 flex flex-col justify-between gap-5">
-            <p class="text-sm text-zinc-700 dark:text-zinc-200 leading-relaxed">"NVIDIA locked consumer GPUs on purpose 😳 Someone just removed the limit."</p>
-            <div class="flex items-center justify-between pt-3 border-t border-zinc-200 dark:border-zinc-800/80 text-xs font-mono tabular">
-              <span class="text-emerald-600 dark:text-emerald-400 font-bold">546.5K views</span>
-              <span class="text-zinc-500">5,366 likes</span>
-            </div>
-          </a>
-
-          <a href="https://x.com/NINJA____1/status/2120043758532411495" target="_blank" rel="noopener" class="card-hover rounded-2xl p-6 bg-white dark:bg-[#111114] border border-zinc-200 dark:border-zinc-800 flex flex-col justify-between gap-5">
-            <p class="text-sm text-zinc-700 dark:text-zinc-200 leading-relaxed">"Claude Code for free forever 😳 Routes to 49 free providers. 1.3B tokens every month."</p>
-            <div class="flex items-center justify-between pt-3 border-t border-zinc-200 dark:border-zinc-800/80 text-xs font-mono tabular">
-              <span class="text-emerald-600 dark:text-emerald-400 font-bold">157.7K views</span>
-              <span class="text-zinc-500">1,432 likes</span>
-            </div>
-          </a>
-
-          <a href="https://x.com/NINJA____1/status/2118771310759465239" target="_blank" rel="noopener" class="card-hover rounded-2xl p-6 bg-white dark:bg-[#111114] border border-zinc-200 dark:border-zinc-800 flex flex-col justify-between gap-5">
-            <p class="text-sm text-zinc-700 dark:text-zinc-200 leading-relaxed">"YouTube without ads &amp; tracking 😳 FreeTube — No ads, background play, SponsorBlock."</p>
-            <div class="flex items-center justify-between pt-3 border-t border-zinc-200 dark:border-zinc-800/80 text-xs font-mono tabular">
-              <span class="text-emerald-600 dark:text-emerald-400 font-bold">86.2K views</span>
-              <span class="text-zinc-500">525 likes</span>
-            </div>
-          </a>
-
-          <a href="https://x.com/NINJA____1/status/2118444223485861938" target="_blank" rel="noopener" class="card-hover rounded-2xl p-6 bg-white dark:bg-[#111114] border border-zinc-200 dark:border-zinc-800 flex flex-col justify-between gap-5">
-            <p class="text-sm text-zinc-700 dark:text-zinc-200 leading-relaxed">"Downloading entire Spotify playlists just got easy 😳 Paste link, get MP3s with metadata."</p>
-            <div class="flex items-center justify-between pt-3 border-t border-zinc-200 dark:border-zinc-800/80 text-xs font-mono tabular">
-              <span class="text-emerald-600 dark:text-emerald-400 font-bold">73.1K views</span>
-              <span class="text-zinc-500">956 likes</span>
-            </div>
-          </a>
-
-          <a href="https://x.com/NINJA____1/status/2119074429670240581" target="_blank" rel="noopener" class="card-hover rounded-2xl p-6 bg-white dark:bg-[#111114] border border-zinc-200 dark:border-zinc-800 flex flex-col justify-between gap-5">
-            <p class="text-sm text-zinc-700 dark:text-zinc-200 leading-relaxed">"OpenCut just killed CapCut Pro 😳 No watermark, no account needed, runs in browser."</p>
-            <div class="flex items-center justify-between pt-3 border-t border-zinc-200 dark:border-zinc-800/80 text-xs font-mono tabular">
-              <span class="text-emerald-600 dark:text-emerald-400 font-bold">52.9K views</span>
-              <span class="text-zinc-500">1,044 likes</span>
-            </div>
-          </a>
+    <!-- Audience -->
+    <section id="audience" class="section reveal">
+      <div class="section-head-row">
+        <div class="section-head">
+          <span class="section-kicker">— AUDIENCE</span>
+          <h2>Who you'll <span class="italic-accent">reach</span></h2>
+          <p>A <strong>US-led global crowd</strong>, mostly <strong>aged 18–34 (72.6%)</strong>, full of <strong>AI builders &amp; early adopters</strong>.</p>
         </div>
+        <span class="date-badge mono">Last 3 months · X Analytics</span>
+      </div>
+
+      <div class="audience-bento">
+        <!-- Top Locations -->
+        <article class="cf-card">
+          <h3 class="card-h3">Top locations</h3>
+          <div class="us-highlight">
+            <div class="progress-ring" style="--pct: 42.5">
+              <span class="flag-circle" id="us-flag-slot" aria-hidden="true"></span>
+            </div>
+            <div>
+              <strong class="mono">42.5%</strong>
+              <p>of my audience is in the <em>United States</em></p>
+            </div>
+          </div>
+          <div id="country-list" class="country-list"></div>
+        </article>
+
+        <!-- Age Groups -->
+        <article class="cf-card">
+          <h3 class="card-h3">Age groups</h3>
+          <p class="age-lead"><strong class="mono">25–34</strong> is the core age group, at <span class="mono">47.0%</span></p>
+          <div id="age-vchart" class="age-vchart"></div>
+          <p class="age-foot"><strong class="mono">72.6%</strong> are between 18 and 34.</p>
+        </article>
+
+        <!-- Gender Split with SVG Donut -->
+        <article class="cf-card split-card">
+          <div class="split-dark">
+            <div class="donut-wrap">
+              <svg class="donut-svg" viewBox="0 0 120 120" aria-label="Gender breakdown: 89.9% Male, 9.4% Female, 0.7% Not specified">
+                <circle class="donut-track" cx="60" cy="60" r="46"></circle>
+                <circle class="donut-male" cx="60" cy="60" r="46" stroke-dasharray="259.8 289.0" stroke-dashoffset="0"></circle>
+                <circle class="donut-female" cx="60" cy="60" r="46" stroke-dasharray="27.2 289.0" stroke-dashoffset="-259.8"></circle>
+              </svg>
+              <div class="donut-center">
+                <strong class="mono">89.9%</strong>
+                <span>Male</span>
+              </div>
+            </div>
+            <div class="donut-legend">
+              <span><i class="dot dot-male"></i> Male <b class="mono">89.9%</b></span>
+              <span><i class="dot dot-female"></i> Female <b class="mono">9.4%</b></span>
+              <span><i class="dot dot-other"></i> Unspecified <b class="mono">0.7%</b></span>
+            </div>
+          </div>
+          <div class="split-grid">
+            <div class="mini-stat"><span class="ms-val mono">17,714</span><span class="ms-lbl">Bookmarks</span></div>
+            <div class="mini-stat"><span class="ms-val mono">291.8K</span><span class="ms-lbl">Media views</span></div>
+            <div class="mini-stat"><span class="ms-val mono">4,259</span><span class="ms-lbl">Profile visits</span></div>
+            <div class="mini-stat"><span class="ms-val mono">20,283</span><span class="ms-lbl">Likes</span></div>
+            <div class="mini-stat"><span class="ms-val mono">1,212</span><span class="ms-lbl">Reposts</span></div>
+            <div class="mini-stat"><span class="ms-val mono">45,264</span><span class="ms-lbl">Engagements</span></div>
+          </div>
+        </article>
+
+        <!-- Engagement & Active Times -->
+        <article class="cf-card">
+          <span class="kicker-small">90-DAY ACTIVITY &amp; TIMING</span>
+          <h3 class="card-h3-lg"><em class="mono">39.1%</em> of all actions are bookmarks</h3>
+          <div class="device-bars">
+            <div class="dev-col">
+              <div class="dev-box"><div class="dev-fill" style="height:78%"></div><span class="mono">20,283</span></div>
+              <small>Likes</small>
+            </div>
+            <div class="dev-col">
+              <div class="dev-box"><div class="dev-fill is-highlight" style="height:68%"></div><span class="mono">17,714</span></div>
+              <small>Bookmarks</small>
+            </div>
+            <div class="dev-col">
+              <div class="dev-box"><div class="dev-fill" style="height:38%"></div><span class="mono">1,212</span></div>
+              <small>Reposts</small>
+            </div>
+          </div>
+          <div class="active-times-strip">
+            <span class="at-label">Peak active window</span>
+            <span class="at-pill mono">12 AM – 8 AM (PKT) · US/Global overlap</span>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- Pricing -->
-    <section id="pricing" class="space-y-5">
-      <div>
-        <h2 class="text-2xl font-bold tracking-tight">Pricing</h2>
-        <p class="text-sm text-zinc-500 dark:text-zinc-400 mt-1">Rates on X.</p>
+    <!-- Brands I've Worked With -->
+    <section id="brands" class="section reveal">
+      <div class="section-head">
+        <span class="section-kicker">— PARTNERSHIPS</span>
+        <h2>Brands I've <span class="italic-accent">worked with</span></h2>
+        <p>Top-performing sponsored campaigns on @NINJA____1. Click any card to view the live post.</p>
       </div>
 
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
-        <div class="card-hover rounded-2xl p-6 bg-white dark:bg-[#111114] border border-zinc-200 dark:border-zinc-800 flex flex-col justify-between gap-5">
-          <div>
-            <div class="text-sm text-zinc-500 dark:text-zinc-400">Repost</div>
-            <div class="text-4xl font-black mt-2 tabular">$15</div>
-            <p class="text-xs text-zinc-500 mt-2">Your post, shared as it is.</p>
+      <div class="top-brands-row">
+        <a href="https://x.com/NINJA____1/status/2131344146476441852" target="_blank" rel="noopener noreferrer" class="cf-card cf-card-dark rank-card">
+          <div class="rank-top">
+            <img src="https://pbs.twimg.com/profile_images/1598067257686589461/AD42H4RC_200x200.jpg" alt="LIFE" class="brand-logo">
+            <span class="rank-pill mono">#1 · TOP REACH</span>
           </div>
-          <a href="https://t.me/ninjaInTech" target="_blank" rel="noopener" class="text-xs font-semibold text-zinc-900 dark:text-white hover:underline">Book →</a>
-        </div>
-
-        <div class="card-hover rounded-2xl p-6 bg-white dark:bg-[#111114] border border-zinc-200 dark:border-zinc-800 flex flex-col justify-between gap-5">
-          <div>
-            <div class="text-sm text-zinc-500 dark:text-zinc-400">Quote</div>
-            <div class="text-4xl font-black mt-2 tabular">$30</div>
-            <p class="text-xs text-zinc-500 mt-2">Your post, plus a take.</p>
-          </div>
-          <a href="https://t.me/ninjaInTech" target="_blank" rel="noopener" class="text-xs font-semibold text-zinc-900 dark:text-white hover:underline">Book →</a>
-        </div>
-
-        <div class="card-hover rounded-2xl p-6 bg-white dark:bg-[#111114] border border-zinc-200 dark:border-zinc-800 flex flex-col justify-between gap-5">
-          <div>
-            <div class="text-sm text-zinc-500 dark:text-zinc-400">Single post</div>
-            <div class="text-4xl font-black mt-2 tabular">$50</div>
-            <p class="text-xs text-zinc-500 mt-2">One post on @NINJA____1.</p>
-          </div>
-          <a href="https://t.me/ninjaInTech" target="_blank" rel="noopener" class="text-xs font-semibold text-zinc-900 dark:text-white hover:underline">Book →</a>
-        </div>
-
-        <div class="card-hover rounded-2xl p-6 bg-white dark:bg-[#111114] border border-zinc-200 dark:border-zinc-800 flex flex-col justify-between gap-5">
-          <div>
-            <div class="text-sm text-zinc-500 dark:text-zinc-400">Thread</div>
-            <div class="text-4xl font-black mt-2 tabular">$100</div>
-            <p class="text-xs text-zinc-500 mt-2">A thread on @NINJA____1.</p>
-          </div>
-          <a href="https://t.me/ninjaInTech" target="_blank" rel="noopener" class="text-xs font-semibold text-zinc-900 dark:text-white hover:underline">Book →</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section id="contact" class="rounded-3xl p-7 sm:p-8 bg-white dark:bg-[#111114] border border-zinc-200 dark:border-zinc-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-      <div>
-        <h2 class="text-2xl font-bold tracking-tight">Contact</h2>
-        <p class="text-sm text-zinc-500 dark:text-zinc-400 mt-1">X, Telegram, or email.</p>
-      </div>
-      <div class="flex flex-wrap gap-3">
-        <a href="https://x.com/messages/compose?recipient_id=1923780920638603264" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 text-sm font-semibold hover:opacity-90 transition-opacity">
-          X @NINJA____1
+          <h3>LIFE</h3>
+          <p>The Merge · Dec 11</p>
+          <strong class="emerald-glow rank-views mono">10.2K views</strong>
+          <span class="visit-link">View post ↗</span>
         </a>
-        <a href="https://t.me/ninjaInTech" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-sm font-medium hover:border-sky-500 transition-colors">
-          Telegram @ninjaInTech
+
+        <a href="https://x.com/NINJA____1/status/2128704424973349030" target="_blank" rel="noopener noreferrer" class="cf-card rank-card google-glow">
+          <div class="rank-top">
+            <img src="https://pbs.twimg.com/profile_images/1792661411102863360/fzzB7K-f_200x200.png" alt="Google Labs" class="brand-logo">
+            <span class="rank-pill mono">#2 · AI LAB</span>
+          </div>
+          <h3>Google Labs</h3>
+          <p>Pillowfort #ad · Dec 4</p>
+          <strong class="rank-views mono">3.6K views</strong>
+          <span class="visit-link">View post ↗</span>
         </a>
-        <a href="mailto:syedkaifali21@gmail.com" class="px-4 py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-sm font-medium hover:border-emerald-500 transition-colors">
-          syedkaifali21@gmail.com
+
+        <a href="https://x.com/NINJA____1/status/2130302410283536611" target="_blank" rel="noopener noreferrer" class="cf-card rank-card">
+          <div class="rank-top">
+            <span class="brand-logo-text mono">R</span>
+            <span class="rank-pill mono">#3 · AGENT OS</span>
+          </div>
+          <h3>ROS</h3>
+          <p>Cloud OS for AI agents · Dec 8</p>
+          <strong class="rank-views mono">1.2K views</strong>
+          <span class="visit-link">View post ↗</span>
         </a>
       </div>
     </section>
 
-    <footer class="text-center text-xs text-zinc-500 pb-6">
-      @NINJA____1
-    </footer>
+    <!-- Sponsored Work -->
+    <section id="work" class="section reveal">
+      <div class="section-head-row">
+        <div class="section-head">
+          <span class="section-kicker">— PORTFOLIO</span>
+          <h2>Sponsored <span class="italic-accent">work</span></h2>
+        </div>
+        <div class="work-controls">
+          <input id="work-search" type="search" placeholder="Search brands or format..." aria-label="Search sponsored posts">
+          <div class="filter-pills">
+            <button type="button" class="chip is-active" data-month="all">All 6</button>
+            <button type="button" class="chip" data-month="Dec">Dec 5</button>
+            <button type="button" class="chip" data-month="Nov">Nov 1</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="work-carousel" class="work-grid"></div>
+    </section>
+
+    <!-- Pricing & Interactive Brief Builder -->
+    <section id="pricing" class="section reveal">
+      <div class="section-head-row">
+        <div class="section-head">
+          <span class="section-kicker">— PRICING</span>
+          <h2>Simple <span class="italic-accent">rates</span> on X</h2>
+          <p>Click any package below to build your campaign brief in one click.</p>
+        </div>
+        <label class="bundle-toggle">
+          <input type="checkbox" id="bundle-checkbox">
+          <span>2x Campaign Bundle <em class="mono">(-10%)</em></span>
+        </label>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="cf-card price-card" data-tier="Repost" data-price="15" tabindex="0" role="button" aria-pressed="false">
+          <div class="price-head">
+            <span class="bento-label">Repost</span>
+            <span class="tier-tag mono">Amplify</span>
+          </div>
+          <strong class="metric-big mono">$15</strong>
+          <p>Your post, shared as it is on @NINJA____1.</p>
+          <span class="tier-select-cta">Select package →</span>
+        </article>
+
+        <article class="cf-card price-card" data-tier="Quote" data-price="30" tabindex="0" role="button" aria-pressed="false">
+          <div class="price-head">
+            <span class="bento-label">Quote</span>
+            <span class="tier-tag mono">Popular</span>
+          </div>
+          <strong class="metric-big mono">$30</strong>
+          <p>Your launch post, plus a custom KOL take.</p>
+          <span class="tier-select-cta">Select package →</span>
+        </article>
+
+        <article class="cf-card price-card is-selected" data-tier="Single post" data-price="50" tabindex="0" role="button" aria-pressed="true">
+          <div class="price-head">
+            <span class="bento-label">Single post</span>
+            <span class="tier-tag mono">Best ROI</span>
+          </div>
+          <strong class="metric-big mono">$50</strong>
+          <p>Dedicated product post on @NINJA____1.</p>
+          <span class="tier-select-cta">Selected ✓</span>
+        </article>
+
+        <article class="cf-card cf-card-dark price-card" data-tier="Thread" data-price="100" tabindex="0" role="button" aria-pressed="false">
+          <div class="price-head">
+            <span class="bento-label">Thread</span>
+            <span class="tier-tag mono">Deep Dive</span>
+          </div>
+          <strong class="metric-big mono emerald-glow">$100</strong>
+          <p>Full multi-post breakdown thread on @NINJA____1.</p>
+          <span class="tier-select-cta">Select package →</span>
+        </article>
+      </div>
+
+      <!-- Interactive Brief Builder -->
+      <div class="cf-card brief-builder" id="brief-builder">
+        <div class="brief-info">
+          <span class="kicker-small">READY-TO-SEND BRIEF</span>
+          <h3 id="brief-title">Single post · <span class="mono">$50</span></h3>
+          <p id="brief-preview" class="brief-preview-text"></p>
+        </div>
+        <div class="brief-actions">
+          <button type="button" id="copy-brief-btn" class="btn btn-ghost">Copy brief</button>
+          <a id="brief-x-link" href="https://x.com/messages/compose?recipient_id=1923780920638603264" target="_blank" rel="noopener noreferrer" class="btn btn-dark">Send via X DM ↗</a>
+          <a id="brief-tg-link" href="https://t.me/ninjaInTech" target="_blank" rel="noopener noreferrer" class="btn btn-emerald">Book on Telegram ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how" class="section last-section reveal">
+      <div class="section-head">
+        <span class="section-kicker">— PROCESS</span>
+        <h2>How it <span class="italic-accent">works</span></h2>
+        <p>Three simple steps from first message to published post.</p>
+      </div>
+
+      <div class="how-grid">
+        <article class="how-step">
+          <span class="how-num mono">01 <em>SEND THE BRIEF</em></span>
+          <div class="cf-card mockup-card">
+            <div class="chat-bubble left">Here's our budget &amp; link</div>
+            <div class="chat-bubble right">✓ Rate confirmed</div>
+            <div class="chat-bubble left">Sending the brief</div>
+          </div>
+          <h3>Rate, then brief</h3>
+          <p>DM me on X or Telegram. Once we confirm the rate, send your goal, link, and launch timing.</p>
+        </article>
+
+        <article class="how-step">
+          <span class="how-num mono">02 <em>REVIEW THE DRAFT</em></span>
+          <div class="cf-card mockup-card">
+            <div class="draft-box">
+              <strong>NINJA · Draft</strong>
+              <p>Been testing <mark>your product</mark> all week. Here's what stood out.</p>
+              <span class="approved-pill">✓ Approved by you</span>
+            </div>
+          </div>
+          <h3>I write the post</h3>
+          <p>I shape the hook around your product in my natural voice. You review before anything goes live.</p>
+        </article>
+
+        <article class="how-step">
+          <span class="how-num mono">03 <em>GO LIVE</em></span>
+          <div class="cf-card mockup-card">
+            <div class="draft-box">
+              <span class="live-pill"><span class="green-dot"></span> LIVE</span>
+              <p>Published on @NINJA____1 &amp; kept live as proof.</p>
+              <small class="mono">210 · 47 · 1K · 10K+</small>
+            </div>
+          </div>
+          <h3>It goes live on X</h3>
+          <p>Once approved, I publish on @NINJA____1 at peak global hours and send you the live link.</p>
+        </article>
+      </div>
+    </section>
   </main>
 
-  <script>
-    document.getElementById('theme-toggle').addEventListener('click', () => {
-      const root = document.documentElement;
-      const isDark = root.classList.toggle('dark');
-      localStorage.setItem('ninja-theme', isDark ? 'dark' : 'light');
-      renderChart();
-    });
+  <!-- Full-Bleed Dark Footer -->
+  <footer class="dark-footer">
+    <div class="container">
+      <div class="footer-hero">
+        <div>
+          <span class="live-pill dark-pill"><span class="green-dot"></span> Open for sponsored posts</span>
+          <h2>Need reach for<br>your launch?</h2>
+          <p>Sponsored posts for AI &amp; tech brands, published on X and kept live as proof.</p>
+          <div class="hero-actions">
+            <a href="https://x.com/messages/compose?recipient_id=1923780920638603264" target="_blank" rel="noopener noreferrer" class="btn btn-light btn-lg">DM me on X ↗</a>
+            <a href="https://t.me/ninjaInTech" target="_blank" rel="noopener noreferrer" class="btn btn-dark-outline btn-lg">Telegram</a>
+            <a href="mailto:syedkaifali21@gmail.com?subject=Sponsored%20post%20enquiry" class="btn btn-dark-outline btn-lg">Email me</a>
+          </div>
+        </div>
+        <div class="footer-cols">
+          <div>
+            <h4>EXPLORE</h4>
+            <a href="#stats">Results</a>
+            <a href="#audience">Audience</a>
+            <a href="#brands">Brands</a>
+            <a href="#work">My work</a>
+            <a href="#pricing">Pricing</a>
+          </div>
+          <div>
+            <h4>CONNECT</h4>
+            <a href="https://x.com/NINJA____1" target="_blank" rel="noopener noreferrer">@NINJA____1 on X</a>
+            <a href="https://t.me/ninjaInTech" target="_blank" rel="noopener noreferrer">@ninjaInTech (Telegram)</a>
+            <a href="mailto:syedkaifali21@gmail.com">syedkaifali21@gmail.com</a>
+          </div>
+        </div>
+      </div>
 
-    document.querySelectorAll('a[data-scroll]').forEach(link => {
-      link.addEventListener('click', (e) => {
-        const targetId = link.getAttribute('data-scroll');
-        const el = document.getElementById(targetId);
-        if (el) {
-          e.preventDefault();
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      });
-    });
+      <div class="footer-bottom">
+        <span>© 2026 NINJA. All rights reserved.</span>
+        <span class="mono">@NINJA____1 · AI &amp; Tech Distribution</span>
+      </div>
+      <p class="giant-wordmark" aria-hidden="true">NINJA</p>
+    </div>
+  </footer>
 
-    const weeks = [
-      { label: "Sep 12", impressions: 649 },
-      { label: "Sep 19", impressions: 279 },
-      { label: "Sep 26", impressions: 154 },
-      { label: "Oct 03", impressions: 2850 },
-      { label: "Oct 10", impressions: 51201 },
-      { label: "Oct 17", impressions: 83716 },
-      { label: "Oct 24", impressions: 74759 },
-      { label: "Oct 31", impressions: 1447978 },
-      { label: "Nov 07", impressions: 423671 },
-      { label: "Nov 14", impressions: 164438 },
-      { label: "Nov 21", impressions: 120363 },
-      { label: "Nov 28", impressions: 290187 },
-      { label: "Dec 05", impressions: 84109 }
-    ];
-
-    function renderChart() {
-      const isDark = document.documentElement.classList.contains('dark');
-      const gridColor = isDark ? '#27272a' : '#e4e4e7';
-      const labelColor = isDark ? '#71717a' : '#52525b';
-      const maxVal = Math.max(...weeks.map(w => w.impressions));
-      const width = 820;
-      const height = 230;
-      const padX = 24;
-      const padBottom = 28;
-      const chartH = height - padBottom - 16;
-      const barGap = 14;
-      const barW = (width - padX * 2 - barGap * (weeks.length - 1)) / weeks.length;
-      const fmt = (n) => n >= 1e6 ? (n / 1e6).toFixed(2) + "M" : n >= 1e3 ? (n / 1e3).toFixed(1) + "K" : n.toString();
-
-      let svg = `<svg viewBox="0 0 ${width} ${height}" class="w-full min-w-[560px] h-56 select-none">`;
-      [0, 0.5, 1].forEach(r => {
-        const y = 16 + chartH * (1 - r);
-        svg += `<line x1="${padX}" y1="${y}" x2="${width - padX}" y2="${y}" stroke="${gridColor}" stroke-dasharray="4 4" />`;
-      });
-
-      weeks.forEach((w, i) => {
-        const x = padX + i * (barW + barGap);
-        const h = Math.max(5, (w.impressions / maxVal) * chartH);
-        const y = 16 + chartH - h;
-        const isPeak = w.impressions === maxVal;
-        const fill = isPeak ? "#10b981" : (isDark ? "#22c55e88" : "#10b98180");
-        svg += `
-          <g class="bar-col" onmouseenter="document.getElementById('chart-tooltip').textContent='${w.label}: ${w.impressions.toLocaleString()} views (${fmt(w.impressions)})'">
-            <rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="6" fill="${fill}" />
-            <text x="${x + barW / 2}" y="${height - 8}" text-anchor="middle" fill="${labelColor}" font-size="10" font-family="JetBrains Mono, monospace">${w.label}</text>
-          </g>
-        `;
-      });
-      svg += `</svg>`;
-      document.getElementById("reach-chart").innerHTML = svg;
-    }
-
-    renderChart();
-  </script>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
 </body>
 </html>
