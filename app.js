@@ -48,6 +48,16 @@ const COLLABS = [
     url: "https://x.com/NINJA____1/status/2128704424973349030"
   },
   {
+    brand: "Hydra Labs",
+    month: "Dec",
+    date: "Dec 14, 2026",
+    format: "Quote",
+    views: "1.8K Views",
+    logo: "https://pbs.twimg.com/profile_images/2098766677601325056/MScIuKIo_200x200.jpg",
+    copy: "HydraLabs Free Week — 30+ models with zero data retention & abliterated inference.",
+    url: "https://x.com/NINJA____1/status/2132517362557649054"
+  },
+  {
     brand: "ROS",
     month: "Dec",
     date: "Dec 8, 2026",
@@ -86,6 +96,16 @@ const COLLABS = [
     logo: "https://ninjaatech.pages.dev/pfp.jpg",
     copy: "Decentralized on-chain execution partner campaign (@AlphaX_DEX).",
     url: "https://x.com/NINJA____1/status/2130913957506609263"
+  },
+  {
+    brand: "AnonRouter",
+    month: "Dec",
+    date: "Dec 16, 2026",
+    format: "Quote",
+    views: "716 Views",
+    logo: "https://pbs.twimg.com/profile_images/2085459840747323392/ceeTJiQ0_200x200.jpg",
+    copy: "Private, uncensored AI API with hardware-protected routing & zero email/phone required.",
+    url: "https://x.com/NINJA____1/status/2133235634659848308"
   }
 ];
 
