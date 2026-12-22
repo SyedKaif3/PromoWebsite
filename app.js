@@ -26,6 +26,16 @@ const AGES = [
   { label: "65+", pct: 1.9 }
 ];
 
+function makeInitialLogo(brand) {
+  const letter = (brand || "?").trim().charAt(0).toUpperCase();
+  return (
+    "data:image/svg+xml," +
+    encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" rx="16" fill="#0f172a"/><text x="40" y="51" font-family="Arial,sans-serif" font-size="36" font-weight="700" fill="#34d399" text-anchor="middle">${letter}</text></svg>`
+    )
+  );
+}
+
 const COLLABS = [
   {
     brand: "LIFE",
@@ -63,7 +73,7 @@ const COLLABS = [
     date: "Dec 8, 2026",
     format: "Launch",
     views: "1.2K Views",
-    logo: "https://ninjaatech.pages.dev/pfp.jpg",
+    logo: "https://pbs.twimg.com/profile_images/2122692899963797505/9oq3GmWe_200x200.jpg",
     copy: "Always-on operating system built from the ground up for AI agents.",
     url: "https://x.com/NINJA____1/status/2130302410283536611"
   },
@@ -72,30 +82,40 @@ const COLLABS = [
     month: "Dec",
     date: "Dec 10, 2026",
     format: "Quote",
-    views: "1.0K Views",
-    logo: "https://pbs.twimg.com/profile_images/2130760619338956800/pgJULEJ1_200x200.jpg",
+    views: "1.2K Views",
+    logo: "https://pbs.twimg.com/profile_images/2132202358008401920/tSpWgwoo_200x200.jpg",
     copy: "Private zero-retention TEE API for 227 open-weight & uncensored models.",
     url: "https://x.com/NINJA____1/status/2131085909244444700"
   },
   {
     brand: "Lutheos",
-    month: "Nov",
-    date: "Nov 26, 2026",
-    format: "Launch",
-    views: "846 Views",
-    logo: "https://pbs.twimg.com/profile_images/2126003836783357952/shnyhK2g_200x200.png",
-    copy: "Sponsored launch feature for @uselutheos on @NINJA____1.",
-    url: "https://x.com/NINJA____1/status/2126036900066820396"
+    month: "Dec",
+    date: "Dec 19, 2026",
+    format: "Showcase",
+    views: "1.1K Views",
+    logo: "https://pbs.twimg.com/profile_images/2132630370235691008/8PUqyBKc_200x200.png",
+    copy: "Uncensored DeepSeek V4.1 Flash 1214 ($0.10/1M), Qwen4 35B & GLM 5.3 via @uselutheos — 1M context & zero data retention.",
+    url: "https://x.com/NINJA____1/status/2134300791846707256"
   },
   {
     brand: "AlphaX",
     month: "Dec",
     date: "Dec 10, 2026",
     format: "Partner",
-    views: "800 Views",
-    logo: "https://ninjaatech.pages.dev/pfp.jpg",
+    views: "937 Views",
+    logo: "https://pbs.twimg.com/profile_images/2134858201770442752/t2PdACVc_200x200.png",
     copy: "Decentralized on-chain execution partner campaign (@AlphaX_DEX).",
     url: "https://x.com/NINJA____1/status/2130913957506609263"
+  },
+  {
+    brand: "Lutheos",
+    month: "Nov",
+    date: "Nov 26, 2026",
+    format: "Launch",
+    views: "855 Views",
+    logo: "https://pbs.twimg.com/profile_images/2132630370235691008/8PUqyBKc_200x200.png",
+    copy: "Sponsored launch feature for @uselutheos on @NINJA____1.",
+    url: "https://x.com/NINJA____1/status/2126036900066820396"
   },
   {
     brand: "AnonRouter",
@@ -106,6 +126,16 @@ const COLLABS = [
     logo: "https://pbs.twimg.com/profile_images/2085459840747323392/ceeTJiQ0_200x200.jpg",
     copy: "Private, uncensored AI API with hardware-protected routing & zero email/phone required.",
     url: "https://x.com/NINJA____1/status/2133235634659848308"
+  },
+  {
+    brand: "OpenKodo",
+    month: "Dec",
+    date: "Dec 21, 2026",
+    format: "Quote",
+    views: "485 Views",
+    logo: "https://pbs.twimg.com/profile_images/2122644436786327552/UV3GwRNm_200x200.jpg",
+    copy: "OpenKodo Team Plan — per-member API keys, custom budgets, schedules & model limits in one workspace.",
+    url: "https://x.com/NINJA____1/status/2135097300607553759"
   }
 ];
 
@@ -215,6 +245,13 @@ function renderCollabs(month = "all", q = "") {
     const img = document.createElement("img");
     img.src = item.logo;
     img.alt = item.brand;
+    img.loading = "lazy";
+    img.referrerPolicy = "no-referrer";
+    img.addEventListener("error", () => {
+      if (img.dataset.fallbackApplied) return;
+      img.dataset.fallbackApplied = "1";
+      img.src = makeInitialLogo(item.brand);
+    });
     const meta = document.createElement("div");
     const h3 = document.createElement("h3");
     h3.textContent = item.brand;
