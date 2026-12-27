@@ -98,6 +98,16 @@ const COLLABS = [
     url: "https://x.com/NINJA____1/status/2134300791846707256"
   },
   {
+    brand: "UncensoredLabs",
+    month: "Dec",
+    date: "Dec 23, 2026",
+    format: "Quote",
+    views: "1K Views",
+    logo: "https://pbs.twimg.com/profile_images/2135153314132115456/nVEKCNF7_200x200.jpg",
+    copy: "Mistral 5 Nano Abliterated free tier ($0 balance) — 0% refusal weights, 1M context, 131K output & zero prompt logs.",
+    url: "https://x.com/NINJA____1/status/2135728260143296895"
+  },
+  {
     brand: "AlphaX",
     month: "Dec",
     date: "Dec 10, 2026",
@@ -116,6 +126,16 @@ const COLLABS = [
     logo: "https://pbs.twimg.com/profile_images/2132630370235691008/8PUqyBKc_200x200.png",
     copy: "Sponsored launch feature for @uselutheos on @NINJA____1.",
     url: "https://x.com/NINJA____1/status/2126036900066820396"
+  },
+  {
+    brand: "Scrok Road",
+    month: "Dec",
+    date: "Dec 26, 2026",
+    format: "Quote",
+    views: "829 Views",
+    logo: "https://pbs.twimg.com/profile_images/2130402713494052864/QtjUUyFu_200x200.jpg",
+    copy: "Uncensored GLM-5.4 API for smart contract audits — find, validate & fix vulnerabilities for under $0.02.",
+    url: "https://x.com/NINJA____1/status/2136825533560398258"
   },
   {
     brand: "AnonRouter",
