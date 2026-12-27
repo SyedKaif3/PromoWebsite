@@ -81,7 +81,7 @@ export function symbiote(target, options = {}) {
       document.hidden ||
       graphicsLost ||
       !window.Path2D ||
-      !window.CSS?.supports('mix-blend-mode', 'difference')
+      !(window.CSS?.supports('backdrop-filter', 'invert(1)') || window.CSS?.supports('-webkit-backdrop-filter', 'invert(1)'))
     ) {
       apply(dark)
       return
@@ -90,7 +90,7 @@ export function symbiote(target, options = {}) {
     const mobile = matchMedia('(max-width: 767px), (pointer: coarse)').matches
     const ms = duration ?? (mobile ? (dark ? 1280 : 1140) : dark ? 1780 : 1620)
     const rect = button.getBoundingClientRect()
-    const wash = layer('wash')
+    const wash = washLayer()
     const ink = layer('ink')
     const events = new AbortController()
     const state = { dark, finish, resetTimeout }
@@ -110,7 +110,7 @@ export function symbiote(target, options = {}) {
       cancelAnimationFrame(frame)
       wash.remove()
       ink.remove()
-      wash.width = ink.width = 0
+      ink.width = 0
       apply(value)
     }
 
@@ -197,26 +197,44 @@ function layer(name) {
   return canvas
 }
 
+function washLayer() {
+  const el = document.createElement('div')
+  el.dataset.symbiote = 'wash'
+  el.setAttribute('aria-hidden', 'true')
+  Object.assign(el.style, {
+    position: 'fixed',
+    inset: '0',
+    display: 'block',
+    width: '100%',
+    height: '100%',
+    pointerEvents: 'none',
+    zIndex: '2147483646',
+    margin: '0',
+    border: '0',
+    padding: '0',
+    background: 'transparent',
+    backdropFilter: 'invert(0.95) hue-rotate(180deg)',
+    webkitBackdropFilter: 'invert(0.95) hue-rotate(180deg)',
+    clipPath: 'path(evenodd, "M0,0Z")',
+  })
+  return el
+}
+
 // Keep artwork in its original colors. Measure visible rectangles once per sweep.
-function makeWash(canvas, spreading, w, h) {
-  const ctx = canvas.getContext('2d', { willReadFrequently: true })
-  if (!ctx) return null
-  ctx.scale(canvas.width / w, canvas.height / h)
-  const holes = []
-  for (const el of document.querySelectorAll('img,video,canvas,[data-symbiote-ignore]')) {
-    const r = el.getBoundingClientRect()
+function makeWash(el, spreading, w, h) {
+  let holesPath = spreading ? '' : `M0,0H${w}V${h}H0Z`
+  for (const node of document.querySelectorAll('img,video,canvas,[data-symbiote-ignore]')) {
+    if (node === el || node.dataset?.symbiote === 'ink') continue
+    const r = node.getBoundingClientRect()
     if (r.bottom <= 0 || r.top >= h || r.right <= 0 || r.left >= w) continue
-    holes.push([r.left, r.top, r.width, r.height])
+    const l = r.left.toFixed(1),
+      t = r.top.toFixed(1),
+      rw = r.width.toFixed(1),
+      rh = r.height.toFixed(1)
+    holesPath += `M${l},${t}h${rw}v${rh}h-${rw}Z`
   }
-  return (boundary) => {
-    ctx.clearRect(0, 0, w, h)
-    ctx.save()
-    if (!spreading) boundary.rect(0, 0, w, h)
-    ctx.clip(boundary, 'evenodd')
-    ctx.fillStyle = spreading ? '#f5f5f5' : '#ffffff'
-    ctx.fillRect(0, 0, w, h)
-    for (const hole of holes) ctx.clearRect(...hole)
-    ctx.restore()
+  return (boundaryD) => {
+    el.style.clipPath = `path(evenodd, "${holesPath}${boundaryD}")`
   }
 }
 
@@ -298,8 +316,8 @@ function makeField(canvas, wash, x, y, spreading, mobile) {
   const scale = min(mobile ? min(w, h) / 530 : 1.55, far / 1110)
   // A bounded, CPU-backed drawing surface keeps ribbon tessellation off the GPU.
   const dpr = min(1.25, devicePixelRatio, Math.sqrt((mobile ? 540000 : 1250000) / (w * h)))
-  canvas.width = wash.width = Math.ceil(w * dpr)
-  canvas.height = wash.height = Math.ceil(h * dpr)
+  canvas.width = Math.ceil(w * dpr)
+  canvas.height = Math.ceil(h * dpr)
   const c = canvas.getContext('2d', { willReadFrequently: true })
   const shade = makeWash(wash, spreading, w, h)
   if (!c || !shade) return null
@@ -343,17 +361,18 @@ function makeField(canvas, wash, x, y, spreading, mobile) {
       return radius + folds * strength
     }
     const rim = []
-    const path = new Path2D()
-    for (const { a, dx, dy } of angles) {
+    let boundaryD = ''
+    for (let i = 0; i < angles.length; i++) {
+      const { a, dx, dy } = angles[i]
       const r = boundary(a)
       const px = x + dx * r,
         py = y + dy * r
       const phase = 23 * a + wave
       rim.push({ x: px, y: py, r: strength * (11 + 4 * sin(phase) + 3 * cos(7 * a - wave)), phase })
-      path.lineTo(px, py)
+      boundaryD += `${i ? 'L' : 'M'}${px.toFixed(1)},${py.toFixed(1)}`
     }
-    path.closePath()
-    shade(path)
+    boundaryD += 'Z'
+    shade(boundaryD)
     if (strength < 0.01) return
     coat(c, rim, true)
 
