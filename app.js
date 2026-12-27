@@ -1,3 +1,5 @@
+import { symbiote } from "./symbiote.js";
+
 const FLAG_SVGS = {
   US: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 18" width="18" height="13" class="flag-svg" aria-hidden="true"><rect width="24" height="18" fill="#b22234"/><path d="M0 2.7h24M0 5.5h24M0 8.3h24M0 11.1h24M0 13.9h24M0 16.7h24" stroke="#fff" stroke-width="1.4"/><rect width="10.5" height="9.7" fill="#3c3b6e"/></svg>`,
   PK: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 18" width="18" height="13" class="flag-svg" aria-hidden="true"><rect width="24" height="18" fill="#01411c"/><rect width="6" height="18" fill="#fff"/><circle cx="15.5" cy="9" r="4.2" fill="#fff"/><circle cx="16.8" cy="8.2" r="3.6" fill="#01411c"/></svg>`,
@@ -375,18 +377,9 @@ function initBriefBuilder() {
 }
 
 function initThemeToggle() {
-  const root = document.documentElement;
   const btn = document.getElementById("theme-toggle");
-  const saved = localStorage.getItem("ninja_theme");
-  if (saved === "dark" || saved === "light") {
-    root.setAttribute("data-theme", saved);
-  }
   if (!btn) return;
-  btn.addEventListener("click", () => {
-    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    root.setAttribute("data-theme", next);
-    localStorage.setItem("ninja_theme", next);
-  });
+  symbiote(btn, { storageKey: "ninja_theme" });
 }
 
 function initCopyButtons() {
