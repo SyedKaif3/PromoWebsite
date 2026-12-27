@@ -379,7 +379,7 @@ function initBriefBuilder() {
 function initThemeToggle() {
   const btn = document.getElementById("theme-toggle");
   if (!btn) return;
-  symbiote(btn, { storageKey: "ninja_theme" });
+  symbiote(btn, { storageKey: "ninja_theme", respectReducedMotion: false });
 }
 
 function initCopyButtons() {

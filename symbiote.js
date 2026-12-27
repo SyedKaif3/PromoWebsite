@@ -3,14 +3,14 @@
 /**
  * Attach a reversible theme transition to a button.
  * @param {string | HTMLElement} target Button or CSS selector
- * @param {{duration?: number, storageKey?: string | null, darkClass?: string | null}} [options]
+ * @param {{duration?: number, storageKey?: string | null, darkClass?: string | null, respectReducedMotion?: boolean}} [options]
  * @returns {{toggle: () => void, destroy: () => void}}
  */
 export function symbiote(target, options = {}) {
   const button = typeof target === 'string' ? document.querySelector(target) : target
   if (!(button instanceof HTMLElement))
     throw new TypeError('Symbiote needs a button or a matching selector.')
-  const { duration, storageKey = 'symbiote-theme', darkClass = null } = options
+  const { duration, storageKey = 'symbiote-theme', darkClass = null, respectReducedMotion = true } = options
   if (duration !== undefined && (!Number.isFinite(duration) || duration < 0)) {
     throw new RangeError('duration must be a non-negative number of milliseconds.')
   }
@@ -77,7 +77,7 @@ export function symbiote(target, options = {}) {
     }
     if (
       duration === 0 ||
-      reduced.matches ||
+      (respectReducedMotion && reduced.matches) ||
       document.hidden ||
       graphicsLost ||
       !window.Path2D ||
@@ -130,7 +130,7 @@ export function symbiote(target, options = {}) {
       for (const event of ['resize', 'scroll', 'pagehide'])
         window.addEventListener(event, settle, passive)
       document.addEventListener('visibilitychange', settle, passive)
-      reduced.addEventListener('change', settle, passive)
+      if (respectReducedMotion) reduced.addEventListener('change', settle, passive)
       window.visualViewport?.addEventListener('resize', settle, passive)
 
       // A second click changes direction without capturing a page or creating new canvases.
