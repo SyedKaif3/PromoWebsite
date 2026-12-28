@@ -183,6 +183,29 @@ button.menu-toggle {
   display: none;
 }
 
+/* True-color Symbiote View Transition layers */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+html[data-symbiote-dir="light"]::view-transition-old(root) {
+  z-index: 2;
+}
+
+html[data-symbiote-dir="light"]::view-transition-new(root) {
+  z-index: 1;
+}
+
 /* Buttons */
 .btn {
   display: inline-flex;
