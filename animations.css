@@ -1,0 +1,1163 @@
+/* ==========================================================================
+   NINJA (@NINJA____1) Portfolio Animations Layer
+   Additive motion layer — keeps all existing colors, fonts, data & features.
+   ========================================================================== */
+
+/* 1. Subtle lift on existing media kit card */
+.media-kit-card {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+
+.media-kit-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Header soft backing once scrolled */
+.nav-wrap.is-scrolled .floating-nav {
+  background: var(--card);
+  border-color: var(--accent-soft);
+  box-shadow: 0 18px 44px -18px rgba(0, 0, 0, 0.28);
+}
+
+/* Hide existing theme button visually once pull cord is active (keeps it functional/accessible) */
+.cord-ready #theme-toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+  pointer-events: none;
+}
+
+/* Hero entrance lines */
+.hero .hero-copy > *,
+.hero .hero-visual {
+  will-change: transform, opacity;
+}
+
+.loader-active .hero .hero-copy > *,
+.loader-active .hero .hero-visual {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.hero-entered .hero .hero-copy > * {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-entered .hero .hero-copy > *:nth-child(1) { transition-delay: 0.04s; }
+.hero-entered .hero .hero-copy > *:nth-child(2) { transition-delay: 0.12s; }
+.hero-entered .hero .hero-copy > *:nth-child(3) { transition-delay: 0.20s; }
+.hero-entered .hero .hero-copy > *:nth-child(4) { transition-delay: 0.28s; }
+.hero-entered .hero .hero-copy > *:nth-child(5) { transition-delay: 0.36s; }
+.hero-entered .hero .hero-copy > *:nth-child(6) { transition-delay: 0.44s; }
+
+.hero-entered .hero .hero-visual {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.22s, transform 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.22s;
+}
+
+/* ==========================================================================
+   1. LOADING SCREEN (Stacked emerald bars rising bottom-up)
+   ========================================================================== */
+.ninja-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #070a0d;
+  color: #f2f5f3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 24px;
+  transform: translateY(0);
+  transition: transform 0.72s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.5s ease;
+}
+
+.ninja-loader.is-leaving {
+  transform: translateY(-102%);
+}
+
+.loader-brand {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.76rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #34d399;
+  opacity: 0.85;
+}
+
+.loader-stack {
+  width: min(320px, 86vw);
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 10px;
+}
+
+.loader-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #04130d;
+  opacity: 0;
+  transform: translateY(24px) scale(0.94);
+  transition: opacity 0.36s ease, transform 0.44s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.loader-bar.is-in {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.ninja-loader.is-leaving .loader-bar {
+  opacity: 0;
+  transform: translateX(64px);
+}
+
+.loader-bar:nth-child(1) { background: #047857; color: #ecfdf5; transition-delay: 0.02s; }
+.loader-bar:nth-child(2) { background: #059669; color: #ecfdf5; transition-delay: 0.05s; }
+.loader-bar:nth-child(3) { background: #10b981; color: #052e16; transition-delay: 0.08s; }
+.loader-bar:nth-child(4) { background: #34d399; color: #052e16; transition-delay: 0.11s; }
+.loader-bar:nth-child(5) { background: #6ee7b7; color: #052e16; transition-delay: 0.14s; }
+.loader-bar:nth-child(6) { background: #a7f3d0; color: #052e16; transition-delay: 0.17s; }
+
+.loader-progress {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #98a2ab;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   2. PULL CORD (Canvas braided rope, top-right — never occludes nav CTA)
+   ========================================================================== */
+.cord-ready .nav-wrap {
+  padding-right: 76px;
+}
+
+.pull-cord-host {
+  position: fixed;
+  top: 0;
+  right: 4px;
+  width: 72px;
+  height: 210px;
+  z-index: 65;
+  pointer-events: none;
+  transform: translateY(-220px);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pull-cord-host.is-dropped {
+  transform: translateY(0);
+}
+
+.pull-cord-canvas {
+  display: block;
+  width: 72px;
+  height: 210px;
+  pointer-events: none;
+}
+
+.pull-cord-hit {
+  position: absolute;
+  top: 0;
+  left: 14px;
+  width: 44px;
+  height: 152px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: none;
+  border-radius: 24px;
+}
+
+.pull-cord-hit:active {
+  cursor: grabbing;
+}
+
+.pull-cord-hit:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -4px;
+}
+
+.pull-cord-tip {
+  position: absolute;
+  top: 132px;
+  right: 100%;
+  margin-right: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(6px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  pointer-events: none;
+}
+
+.pull-cord-host:hover .pull-cord-tip,
+.pull-cord-hit:focus-visible + .pull-cord-tip {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (max-width: 720px) {
+  .cord-ready .nav-wrap {
+    padding-right: 54px;
+  }
+
+  .pull-cord-host {
+    right: 0;
+    width: 52px;
+    height: 175px;
+  }
+
+  .pull-cord-canvas {
+    width: 52px;
+    height: 175px;
+  }
+
+  .pull-cord-hit {
+    left: 6px;
+    width: 40px;
+    height: 132px;
+  }
+
+  .pull-cord-tip {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   3. HERO FLIP CALENDAR (3D spiral desk calendar)
+   ========================================================================== */
+.flip-cal-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 18px;
+}
+
+.flip-cal-prefix {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.flip-calendar {
+  position: relative;
+  display: inline-grid;
+  grid-template-areas: "stack";
+  min-width: 214px;
+  height: 46px;
+  perspective: 680px;
+  border-radius: 10px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.25), 0 2px 0 var(--border);
+  padding-top: 8px;
+  overflow: visible;
+}
+
+.flip-rings {
+  position: absolute;
+  top: -6px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.flip-rings span {
+  width: 6px;
+  height: 14px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #9ca3af 0%, #4b5563 60%, #1f2937 100%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.3);
+}
+
+.flip-page {
+  grid-area: stack;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  border-radius: 0 0 9px 9px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--card);
+  white-space: nowrap;
+  transform-origin: 50% 0%;
+  backface-visibility: hidden;
+}
+
+.flip-page-under {
+  z-index: 1;
+  color: var(--accent);
+}
+
+.flip-page-top {
+  z-index: 2;
+  background: var(--card);
+}
+
+.flip-page-top.is-flipping {
+  animation: ninjaCalFlip 0.72s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
+}
+
+@keyframes ninjaCalFlip {
+  0% {
+    transform: rotateX(0deg);
+    filter: brightness(1);
+    opacity: 1;
+  }
+  48% {
+    transform: rotateX(-92deg);
+    filter: brightness(1.16);
+    opacity: 0.96;
+  }
+  52% {
+    transform: rotateX(-100deg);
+    filter: brightness(0.62);
+    opacity: 0.65;
+  }
+  100% {
+    transform: rotateX(-178deg);
+    filter: brightness(0.35);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   5. THE DOORS (4 Arched Doors Wall + Floor Reflections)
+   ========================================================================== */
+.doors-section {
+  position: relative;
+  padding: 56px 0 42px;
+}
+
+.doors-wall {
+  position: relative;
+  margin-top: 24px;
+  padding: 46px 24px 0;
+  border-radius: 22px;
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, var(--bg-soft) 0%, var(--card) 100%);
+  overflow: hidden;
+}
+
+[data-theme="dark"] .doors-wall {
+  background: linear-gradient(180deg, #0d1216 0%, #090c10 100%);
+}
+
+.doors-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  align-items: end;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 8px;
+  z-index: 2;
+}
+
+.door-slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  perspective: 950px;
+  transition: opacity 0.3s ease;
+}
+
+.doors-stage.has-hover .door-slot:not(.is-hovered) {
+  opacity: 0.42;
+}
+
+/* Door frame / dark opening behind door */
+.door-frame {
+  position: relative;
+  width: 100%;
+  max-width: 196px;
+  aspect-ratio: 1 / 1.56;
+  border-radius: 999px 999px 0 0;
+  background: #040608;
+  padding: 7px 7px 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 18px 36px rgba(0, 0, 0, 0.92);
+  cursor: none;
+  outline: none;
+}
+
+.door-frame:focus-visible {
+  box-shadow: 0 0 0 3px var(--door-color, var(--accent)), inset 0 18px 36px rgba(0, 0, 0, 0.92);
+}
+
+/* Under-door light leak */
+.door-leak {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: -2px;
+  height: 10px;
+  background: radial-gradient(ellipse at 50% 0%, var(--door-glow) 0%, transparent 72%);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+/* The swinging arched leaf */
+.door-leaf {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px 999px 0 0;
+  background: linear-gradient(155deg, var(--door-light) 0%, var(--door-color) 55%, var(--door-dark) 100%);
+  transform-origin: 0% 50%;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset -8px 0 18px rgba(0, 0, 0, 0.28);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+/* Recessed panel molding inside door */
+.door-leaf::before {
+  content: "";
+  position: absolute;
+  inset: 22% 16% 12%;
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px 999px 4px 4px;
+  pointer-events: none;
+}
+
+/* Thickness edge */
+.door-leaf::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -8px;
+  width: 8px;
+  height: 100%;
+  border-radius: 0 2px 0 0;
+  background: var(--door-dark);
+  transform: rotateY(90deg);
+  transform-origin: 0% 50%;
+}
+
+.door-slot.is-hovered .door-leaf {
+  transform: rotateY(-20deg);
+  box-shadow: 18px 8px 34px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.door-slot.is-opening .door-leaf {
+  transform: rotateY(-96deg);
+}
+
+/* Door colors */
+.door-results {
+  --door-color: #059669;
+  --door-light: #10b981;
+  --door-dark: #064e3b;
+  --door-glow: rgba(16, 185, 129, 0.72);
+}
+
+.door-audience {
+  --door-color: #14532d;
+  --door-light: #166534;
+  --door-dark: #052e16;
+  --door-glow: rgba(34, 197, 94, 0.58);
+}
+
+.door-brands {
+  --door-color: #0f766e;
+  --door-light: #14b8a6;
+  --door-dark: #134e4a;
+  --door-glow: rgba(20, 184, 166, 0.68);
+}
+
+.door-work {
+  --door-color: #b45309;
+  --door-light: #d97706;
+  --door-dark: #78350f;
+  --door-glow: rgba(245, 158, 11, 0.66);
+}
+
+/* Brass name plate */
+.door-plate {
+  position: relative;
+  z-index: 2;
+  padding: 5px 10px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #f3d78a 0%, #c89d3c 55%, #8a641d 100%);
+  border: 1px solid rgba(255, 248, 220, 0.5);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #1c1304;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+/* Lever handle + keyhole */
+.door-hardware {
+  position: absolute;
+  right: 18px;
+  top: 56%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 3;
+}
+
+.door-handle {
+  width: 22px;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fae2a0 0%, #b88a2e 100%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+  transform-origin: 18% 50%;
+  transition: transform 0.25s ease;
+}
+
+.door-slot.is-hovered .door-handle {
+  transform: rotate(16deg);
+}
+
+.door-keyhole {
+  width: 6px;
+  height: 11px;
+  border-radius: 50% 50% 2px 2px;
+  background: #140f08;
+  border: 1px solid rgba(243, 215, 138, 0.65);
+}
+
+/* Wall caption (shows hovered door's existing text) */
+.doors-caption-bar {
+  position: relative;
+  z-index: 2;
+  min-height: 54px;
+  margin: 0 auto 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 0 12px;
+}
+
+.doors-caption-title {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-size: 1.55rem;
+  color: var(--text);
+  line-height: 1.1;
+}
+
+.doors-caption-sub {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+/* Floor line + colored reflections */
+.doors-floor {
+  position: relative;
+  height: 56px;
+  border-top: 2px solid var(--border);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.16) 0%, rgba(0, 0, 0, 0.02) 100%);
+  margin: 0 -24px;
+  padding: 0 32px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.floor-reflect {
+  width: 100%;
+  max-width: 196px;
+  margin: 0 auto;
+  height: 100%;
+  background: linear-gradient(180deg, var(--door-glow) 0%, transparent 90%);
+  opacity: 0.24;
+  transition: opacity 0.3s ease;
+}
+
+.doors-stage.has-hover .floor-reflect {
+  opacity: 0.1;
+}
+
+.floor-reflect.is-hovered {
+  opacity: 0.42 !important;
+}
+
+/* Custom pointer badge over doors */
+.door-cursor-badge {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 120;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #0b0d10;
+  color: #f2f5f3;
+  border: 1px solid rgba(52, 211, 153, 0.55);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.85);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.door-cursor-badge.is-visible {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Mobile doors swipe carousel */
+@media (max-width: 780px) {
+  .doors-wall {
+    padding: 32px 0 0;
+  }
+
+  .doors-stage {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 20px;
+    padding: 0 18vw 0;
+    scrollbar-width: none;
+  }
+
+  .doors-stage::-webkit-scrollbar {
+    display: none;
+  }
+
+  .door-slot {
+    flex: 0 0 64vw;
+    scroll-snap-align: center;
+  }
+
+  .door-frame {
+    cursor: pointer;
+    max-width: 240px;
+  }
+
+  .doors-floor {
+    margin: 0;
+    height: 36px;
+    display: block;
+    background: radial-gradient(ellipse at 50% 0%, rgba(16, 185, 129, 0.25) 0%, transparent 72%);
+  }
+
+  .floor-reflect {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   6. DOOR ZOOM OVERLAY + STACKED SPONSORED WORK CARDS
+   ========================================================================== */
+.door-zoom-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: #040608;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.door-zoom-veil.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.door-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--bg);
+  color: var(--text);
+  overflow-y: auto;
+  opacity: 0;
+  transform: scale(1.04);
+  pointer-events: none;
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.door-overlay.is-open {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.door-overlay-inner {
+  width: min(1100px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 56px 0 110px;
+}
+
+.door-overlay-head {
+  margin-bottom: 28px;
+}
+
+.door-overlay-head h2 {
+  margin: 6px 0 8px;
+  font-size: clamp(2rem, 5vw, 3.1rem);
+  line-height: 1.08;
+}
+
+.door-overlay-head p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.door-back-pill {
+  position: fixed;
+  left: 20px;
+  bottom: 22px;
+  z-index: 110;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32);
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.28s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.door-back-pill.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.door-back-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Stacked sponsored post cards inside Sponsored work door */
+.door-stack-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.door-stack-controls input[type="search"] {
+  min-width: 240px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.door-stack-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-bottom: 80px;
+}
+
+.stacked-work-card {
+  position: sticky;
+  top: calc(76px + var(--stack-offset, 0px));
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 24px 54px -20px rgba(0, 0, 0, 0.35);
+  transform-origin: 50% 0%;
+  transform: scale(var(--stack-scale, 1));
+  filter: brightness(var(--stack-bright, 1));
+  transition: transform 0.16s linear, filter 0.16s linear;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 240px;
+}
+
+.stacked-work-card .work-post-head {
+  margin-bottom: 16px;
+}
+
+.stacked-work-card .work-post-body p {
+  font-size: 1.06rem;
+  line-height: 1.55;
+  max-width: 68ch;
+}
+
+.stacked-work-card .work-post-foot {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+/* Gentle entrance for Results/Audience inside doors */
+.door-clone-stage > * {
+  animation: doorContentRise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes doorContentRise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 720px) {
+  .stacked-work-card {
+    padding: 20px;
+    min-height: auto;
+  }
+
+  .door-back-pill {
+    left: 14px;
+    bottom: 16px;
+  }
+}
+
+/* ==========================================================================
+   7. SPONSORED WORK TIMELINE (Real dates from COLLABS)
+   ========================================================================== */
+.timeline-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.timeline-glow {
+  position: absolute;
+  top: 20%;
+  left: -120px;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.14) 0%, transparent 70%);
+  pointer-events: none;
+  transform: translateY(var(--tl-glow-y, 0px));
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0;
+}
+
+.timeline-layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(260px, 0.85fr) 1.15fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.timeline-sticky {
+  position: sticky;
+  top: 120px;
+  padding: 12px 0;
+}
+
+.tl-clock-bg {
+  position: absolute;
+  top: -40px;
+  left: -30px;
+  width: 280px;
+  height: 280px;
+  opacity: 0.08;
+  pointer-events: none;
+  transform: rotate(var(--tl-clock-rot, 0deg));
+  transition: transform 0.12s linear;
+}
+
+.tl-year {
+  position: relative;
+  margin: 10px 0 8px;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(4.2rem, 9vw, 7.2rem);
+  line-height: 0.92;
+  color: var(--text);
+  letter-spacing: -0.03em;
+}
+
+.tl-active-date {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.timeline-track-wrap {
+  position: relative;
+  padding-left: 34px;
+}
+
+.timeline-rail {
+  position: absolute;
+  left: 9px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: var(--border);
+}
+
+.timeline-dot {
+  position: absolute;
+  left: 3px;
+  top: var(--tl-dot-y, 8px);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent-bright);
+  box-shadow: 0 0 0 5px var(--accent-soft), 0 0 18px rgba(52, 211, 153, 0.5);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.timeline-trail {
+  position: absolute;
+  left: 9px;
+  top: 10px;
+  width: 2px;
+  height: var(--tl-dot-y, 0px);
+  background: linear-gradient(180deg, transparent 0%, var(--accent) 70%, var(--accent-bright) 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tl-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.tl-item:hover,
+.tl-item.is-active {
+  border-color: var(--accent);
+  transform: translateX(4px);
+}
+
+.tl-item-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tl-item-date {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.tl-item-brand {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.tl-item-sub {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.tl-item-views {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+@media (max-width: 820px) {
+  .timeline-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .timeline-sticky {
+    position: static;
+  }
+
+  .tl-clock-bg {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   8. FLOATING BACK-TO-TOP WITH SCROLL PROGRESS RING
+   ========================================================================== */
+.back-to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 60;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  background: var(--card);
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition: opacity 0.24s ease, transform 0.24s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.back-to-top.on-dark {
+  background: #141920;
+  color: #f2f5f3;
+}
+
+.btt-ring {
+  position: absolute;
+  inset: 0;
+  width: 48px;
+  height: 48px;
+  transform: rotate(-90deg);
+}
+
+.btt-track {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 2.5;
+}
+
+.btt-progress {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.btt-arrow {
+  position: relative;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* ==========================================================================
+   REDUCED MOTION SUPPORT
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ninja-loader,
+  .pull-cord-host,
+  .flip-page-top.is-flipping,
+  .door-leaf,
+  .door-overlay,
+  .door-zoom-veil,
+  .stacked-work-card,
+  .tl-clock-bg,
+  .timeline-glow {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .loader-active .hero .hero-copy > *,
+  .loader-active .hero .hero-visual {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .door-slot.is-hovered .door-leaf,
+  .door-slot.is-opening .door-leaf {
+    transform: none !important;
+  }
+
+  .stacked-work-card {
+    transform: none !important;
+    filter: none !important;
+  }
+}

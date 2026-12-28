@@ -8,8 +8,29 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="animations.css">
 </head>
 <body id="top">
+  <!-- 1. Loading Screen (stacked emerald bars rising bottom-up) -->
+  <div id="ninja-loader" class="ninja-loader" role="status" aria-label="Loading media kit">
+    <span class="loader-brand">NINJA · @NINJA____1</span>
+    <div class="loader-stack" aria-hidden="true">
+      <div class="loader-bar"><span>Results</span><span>01</span></div>
+      <div class="loader-bar"><span>Audience</span><span>02</span></div>
+      <div class="loader-bar"><span>Brands</span><span>03</span></div>
+      <div class="loader-bar"><span>Sponsored work</span><span>04</span></div>
+      <div class="loader-bar"><span>Rates</span><span>05</span></div>
+      <div class="loader-bar"><span>How it works</span><span>06</span></div>
+    </div>
+    <span id="loader-progress" class="loader-progress">0%</span>
+  </div>
+
+  <!-- 2. Braided Pull Cord (Light / Dark Mode) -->
+  <div id="pull-cord-host" class="pull-cord-host" aria-label="Theme pull cord">
+    <canvas id="pull-cord-canvas" class="pull-cord-canvas" aria-hidden="true"></canvas>
+    <button type="button" id="pull-cord-hit" class="pull-cord-hit" aria-label="Pull cord to switch light or dark theme" title="Pull to switch theme"></button>
+    <span class="pull-cord-tip">Pull for theme</span>
+  </div>
   <div class="noise-overlay" aria-hidden="true"></div>
   <div class="hero-aura" aria-hidden="true"></div>
 
@@ -65,6 +86,18 @@
         <p class="hero-intro">
           I'm <strong>NINJA</strong> (<a href="https://x.com/NINJA____1" target="_blank" rel="noopener noreferrer">@NINJA____1</a>), an AI &amp; devtools creator on X. I partner with AI labs, agent platforms, and SaaS teams on high-signal sponsored posts.
         </p>
+
+        <!-- 3. Hero Flip Calendar -->
+        <div class="flip-cal-row" aria-label="Available formats">
+          <span class="flip-cal-prefix">Focus</span>
+          <div class="flip-calendar" aria-live="polite">
+            <div class="flip-rings" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div id="flip-page-under" class="flip-page flip-page-under">Sponsored posts</div>
+            <div id="flip-page-top" class="flip-page flip-page-top">AI &amp; DevTools creator</div>
+          </div>
+        </div>
 
         <div class="hero-actions">
           <a href="https://x.com/messages/compose?recipient_id=1923780920638603264" target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-lg">
@@ -134,11 +167,88 @@
           </div>
 
           <div class="portrait-stats">
-            <div><strong>6.2K</strong><span>Followers</span></div>
+            <div><strong>6.4K</strong><span>Followers</span></div>
             <div><strong>57.6K</strong><span>Engagements</span></div>
             <div><strong>1.5%</strong><span>Engagement</span></div>
           </div>
         </aside>
+      </div>
+    </section>
+
+    <!-- 5. The Doors (extra way into Results, Audience, Brands, Sponsored work) -->
+    <section id="doors" class="section doors-section reveal" aria-label="Interactive section doors">
+      <div class="section-head">
+        <span class="section-kicker">— ENTER</span>
+        <h2>The proof is behind <span class="italic-accent">the doors</span></h2>
+        <p>Open any door to step into a focused view, or keep scrolling below.</p>
+      </div>
+
+      <div class="doors-wall">
+        <div class="doors-caption-bar" aria-live="polite">
+          <strong id="doors-caption-title" class="doors-caption-title">Choose a door</strong>
+          <span id="doors-caption-sub" class="doors-caption-sub">Hover to peek inside · click to enter</span>
+        </div>
+
+        <div id="doors-stage" class="doors-stage">
+          <div class="door-slot door-results" data-door="stats">
+            <div class="door-frame" tabindex="0" role="button" aria-label="Open Results door">
+              <div class="door-leaf">
+                <span class="door-plate">RESULTS</span>
+                <div class="door-hardware" aria-hidden="true">
+                  <span class="door-handle"></span>
+                  <span class="door-keyhole"></span>
+                </div>
+              </div>
+              <div class="door-leak" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div class="door-slot door-audience" data-door="audience">
+            <div class="door-frame" tabindex="0" role="button" aria-label="Open Audience door">
+              <div class="door-leaf">
+                <span class="door-plate">AUDIENCE</span>
+                <div class="door-hardware" aria-hidden="true">
+                  <span class="door-handle"></span>
+                  <span class="door-keyhole"></span>
+                </div>
+              </div>
+              <div class="door-leak" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div class="door-slot door-brands" data-door="brands">
+            <div class="door-frame" tabindex="0" role="button" aria-label="Open Brands door">
+              <div class="door-leaf">
+                <span class="door-plate">BRANDS</span>
+                <div class="door-hardware" aria-hidden="true">
+                  <span class="door-handle"></span>
+                  <span class="door-keyhole"></span>
+                </div>
+              </div>
+              <div class="door-leak" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div class="door-slot door-work" data-door="work">
+            <div class="door-frame" tabindex="0" role="button" aria-label="Open Sponsored work door">
+              <div class="door-leaf">
+                <span class="door-plate">MY WORK</span>
+                <div class="door-hardware" aria-hidden="true">
+                  <span class="door-handle"></span>
+                  <span class="door-keyhole"></span>
+                </div>
+              </div>
+              <div class="door-leak" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="doors-floor" aria-hidden="true">
+          <div class="floor-reflect door-results" data-door="stats"></div>
+          <div class="floor-reflect door-audience" data-door="audience"></div>
+          <div class="floor-reflect door-brands" data-door="brands"></div>
+          <div class="floor-reflect door-work" data-door="work"></div>
+        </div>
       </div>
     </section>
 
@@ -160,7 +270,7 @@
               <span style="height:40%"></span><span style="height:65%"></span><span style="height:100%"></span><span style="height:55%"></span>
             </div>
           </div>
-          <strong class="metric-big mono">6.2K</strong>
+          <strong class="metric-big mono">6.4K</strong>
           <p class="metric-title">Total followers</p>
           <span class="metric-sub"><span class="green-dot"></span> 626 verified · 5K active (24h)</span>
         </article>
@@ -331,14 +441,14 @@
           <span class="visit-link">View post ↗</span>
         </a>
 
-        <a href="https://x.com/NINJA____1/status/2132517362557649054" target="_blank" rel="noopener noreferrer" class="cf-card rank-card">
+        <a href="https://x.com/NINJA____1/status/2137226626685600139" target="_blank" rel="noopener noreferrer" class="cf-card rank-card">
           <div class="rank-top">
-            <img src="https://pbs.twimg.com/profile_images/2098766677601325056/MScIuKIo_200x200.jpg" alt="Hydra Labs" class="brand-logo">
+            <img src="https://pbs.twimg.com/profile_images/2132630370235691008/8PUqyBKc_200x200.png" alt="Lutheos" class="brand-logo">
             <span class="rank-pill mono">#3 · AI API</span>
           </div>
-          <h3>Hydra Labs</h3>
-          <p>HydraLabs Free Week · Dec 14</p>
-          <strong class="rank-views mono">1.8K views</strong>
+          <h3>Lutheos</h3>
+          <p>GLM-5.4 Abliterated · Dec 27</p>
+          <strong class="rank-views mono">2.3K views</strong>
           <span class="visit-link">View post ↗</span>
         </a>
       </div>
@@ -354,14 +464,40 @@
         <div class="work-controls">
           <input id="work-search" type="search" placeholder="Search brands or format..." aria-label="Search sponsored posts">
           <div class="filter-pills">
-            <button type="button" class="chip is-active" data-month="all">All 12</button>
-            <button type="button" class="chip" data-month="Dec">Dec 11</button>
+            <button type="button" class="chip is-active" data-month="all">All 14</button>
+            <button type="button" class="chip" data-month="Dec">Dec 13</button>
             <button type="button" class="chip" data-month="Nov">Nov 1</button>
           </div>
         </div>
       </div>
 
       <div id="work-carousel" class="work-grid"></div>
+    </section>
+
+    <!-- 7. Sponsored Work Timeline (real dates from COLLABS) -->
+    <section id="timeline" class="section timeline-section reveal" aria-label="Sponsored work timeline">
+      <div class="timeline-glow" aria-hidden="true"></div>
+      <div class="timeline-layout">
+        <div class="timeline-sticky">
+          <svg class="tl-clock-bg" viewBox="0 0 200 200" aria-hidden="true">
+            <circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 8"/>
+            <circle cx="100" cy="100" r="62" fill="none" stroke="currentColor" stroke-width="1"/>
+            <line x1="100" y1="100" x2="100" y2="28" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <line x1="100" y1="100" x2="148" y2="122" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span class="section-kicker">— TIMELINE</span>
+          <p class="section-sub-tl" style="margin:6px 0 0;color:var(--muted);font-size:0.95rem;">Sponsored work, by date</p>
+          <div id="tl-year" class="tl-year">2026</div>
+          <span id="tl-active-date" class="tl-active-date">Dec 28, 2026</span>
+        </div>
+
+        <div id="timeline-track-wrap" class="timeline-track-wrap">
+          <div class="timeline-rail" aria-hidden="true"></div>
+          <div class="timeline-trail" aria-hidden="true"></div>
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <div id="timeline-list" class="timeline-list"></div>
+        </div>
+      </div>
     </section>
 
     <!-- Pricing & Interactive Brief Builder -->
@@ -523,6 +659,22 @@
       <p class="giant-wordmark" aria-hidden="true">NINJA</p>
     </div>
   </footer>
+
+  <!-- Door zoom overlays + cursor badge + floating back-to-top -->
+  <div id="door-cursor-badge" class="door-cursor-badge" aria-hidden="true">Click to enter</div>
+  <div id="door-zoom-veil" class="door-zoom-veil" aria-hidden="true"></div>
+  <div id="door-overlay" class="door-overlay" role="dialog" aria-modal="true" aria-label="Door section view">
+    <div id="door-overlay-inner" class="door-overlay-inner"></div>
+  </div>
+  <button type="button" id="door-back-pill" class="door-back-pill">← Back to the doors</button>
+
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top">
+    <svg class="btt-ring" viewBox="0 0 48 48" aria-hidden="true">
+      <circle class="btt-track" cx="24" cy="24" r="21"></circle>
+      <circle id="btt-progress" class="btt-progress" cx="24" cy="24" r="21"></circle>
+    </svg>
+    <span class="btt-arrow" aria-hidden="true">↑</span>
+  </button>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script type="module" src="app.js"></script>

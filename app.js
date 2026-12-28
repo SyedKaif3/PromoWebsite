@@ -1,4 +1,5 @@
 import { symbiote } from "./symbiote.js";
+import { initPortfolioAnimations } from "./animations.js";
 
 const FLAG_SVGS = {
   US: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 18" width="18" height="13" class="flag-svg" aria-hidden="true"><rect width="24" height="18" fill="#b22234"/><path d="M0 2.7h24M0 5.5h24M0 8.3h24M0 11.1h24M0 13.9h24M0 16.7h24" stroke="#fff" stroke-width="1.4"/><rect width="10.5" height="9.7" fill="#3c3b6e"/></svg>`,
@@ -60,6 +61,16 @@ const COLLABS = [
     url: "https://x.com/NINJA____1/status/2128704424973349030"
   },
   {
+    brand: "Lutheos",
+    month: "Dec",
+    date: "Dec 27, 2026",
+    format: "Quote",
+    views: "2.3K Views",
+    logo: "https://pbs.twimg.com/profile_images/2132630370235691008/8PUqyBKc_200x200.png",
+    copy: "GLM-5.4 Abliterated & Fast (150+ tok/s) on @uselutheos — weight-level abliterated, 1M context, native images, tool calling & zero data retention.",
+    url: "https://x.com/NINJA____1/status/2137226626685600139"
+  },
+  {
     brand: "Hydra Labs",
     month: "Dec",
     date: "Dec 14, 2026",
@@ -68,6 +79,16 @@ const COLLABS = [
     logo: "https://pbs.twimg.com/profile_images/2098766677601325056/MScIuKIo_200x200.jpg",
     copy: "HydraLabs Free Week — 30+ models with zero data retention & abliterated inference.",
     url: "https://x.com/NINJA____1/status/2132517362557649054"
+  },
+  {
+    brand: "Hydra Labs",
+    month: "Dec",
+    date: "Dec 28, 2026",
+    format: "Quote",
+    views: "1.5K Views",
+    logo: "https://pbs.twimg.com/profile_images/2098766677601325056/MScIuKIo_200x200.jpg",
+    copy: "HydraLabs holiday offer — free API credits & 45% off every model for one week on hydralabs.ai.",
+    url: "https://x.com/NINJA____1/status/2137298543148941457"
   },
   {
     brand: "ROS",
@@ -378,8 +399,8 @@ function initBriefBuilder() {
 
 function initThemeToggle() {
   const btn = document.getElementById("theme-toggle");
-  if (!btn) return;
-  symbiote(btn, { storageKey: "ninja_theme", respectReducedMotion: false });
+  if (!btn) return null;
+  return symbiote(btn, { storageKey: "ninja_theme", respectReducedMotion: false });
 }
 
 function initCopyButtons() {
@@ -432,13 +453,14 @@ function initScrollEffects() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  initThemeToggle();
+  const themeController = initThemeToggle();
   renderCountries();
   renderAges();
   renderCollabs();
   initBriefBuilder();
   initCopyButtons();
   initScrollEffects();
+  initPortfolioAnimations({ collabs: COLLABS, themeController });
 
   let activeMonth = "all";
   const search = document.getElementById("work-search");
