@@ -51,6 +51,16 @@ const COLLABS = [
     url: "https://x.com/NINJA____1/status/2131344146476441852"
   },
   {
+    brand: "Entelligence AI",
+    month: "Dec",
+    date: "Dec 30, 2026",
+    format: "Quote",
+    views: "5.7K Views",
+    logo: "https://pbs.twimg.com/profile_images/2015743359210708992/1uArYrNh_200x200.png",
+    copy: "Entelligence v4 Colossus ($5/review, 86.2 F1) — half the price of Greptile Apex across Cipher, Enigma & Colossus tiers with double free trial credits.",
+    url: "https://x.com/NINJA____1/status/2138308738549416359"
+  },
+  {
     brand: "Google Labs",
     month: "Dec",
     date: "Dec 4, 2026",
@@ -141,6 +151,16 @@ const COLLABS = [
     url: "https://x.com/NINJA____1/status/2130913957506609263"
   },
   {
+    brand: "UncensoredLabs",
+    month: "Dec",
+    date: "Dec 30, 2026",
+    format: "Quote",
+    views: "863 Views",
+    logo: "https://pbs.twimg.com/profile_images/2135153314132115456/nVEKCNF7_200x200.jpg",
+    copy: "Muse Glimmer 1.5 Abliterated free to try on UncensoredLabs — 262K context, vision, tool calling, configurable reasoning & zero data retention.",
+    url: "https://x.com/NINJA____1/status/2138203137068638598"
+  },
+  {
     brand: "Lutheos",
     month: "Nov",
     date: "Nov 26, 2026",
@@ -149,6 +169,16 @@ const COLLABS = [
     logo: "https://pbs.twimg.com/profile_images/2132630370235691008/8PUqyBKc_200x200.png",
     copy: "Sponsored launch feature for @uselutheos on @NINJA____1.",
     url: "https://x.com/NINJA____1/status/2126036900066820396"
+  },
+  {
+    brand: "UncensoredTokens",
+    month: "Dec",
+    date: "Dec 30, 2026",
+    format: "Quote",
+    views: "831 Views",
+    logo: "https://pbs.twimg.com/profile_images/2132202358008401920/tSpWgwoo_200x200.jpg",
+    copy: "UncensoredCode — open-source (Apache-2.0) free coding agent with GUI & TUI, live multi-file diffs, parallel swarm & zero telemetry.",
+    url: "https://x.com/NINJA____1/status/2137987671293325738"
   },
   {
     brand: "Scrok Road",
