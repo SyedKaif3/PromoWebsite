@@ -41,6 +41,16 @@ function makeInitialLogo(brand) {
 
 const COLLABS = [
   {
+    brand: "Entelligence AI",
+    month: "Dec",
+    date: "Dec 30, 2026",
+    format: "Quote",
+    views: "12K Views",
+    logo: "https://pbs.twimg.com/profile_images/2015743359210708992/1uArYrNh_200x200.png",
+    copy: "Entelligence v4 Colossus ($5/review, 86.2 F1) — half the price of Greptile Apex across Cipher, Enigma & Colossus tiers with double free trial credits.",
+    url: "https://x.com/NINJA____1/status/2138308738549416359"
+  },
+  {
     brand: "LIFE",
     month: "Dec",
     date: "Dec 11, 2026",
@@ -49,16 +59,6 @@ const COLLABS = [
     logo: "https://pbs.twimg.com/profile_images/1598067257686589461/AD42H4RC_200x200.jpg",
     copy: "The Merge — sponsored campaign spotlight on @NINJA____1.",
     url: "https://x.com/NINJA____1/status/2131344146476441852"
-  },
-  {
-    brand: "Entelligence AI",
-    month: "Dec",
-    date: "Dec 30, 2026",
-    format: "Quote",
-    views: "5.7K Views",
-    logo: "https://pbs.twimg.com/profile_images/2015743359210708992/1uArYrNh_200x200.png",
-    copy: "Entelligence v4 Colossus ($5/review, 86.2 F1) — half the price of Greptile Apex across Cipher, Enigma & Colossus tiers with double free trial credits.",
-    url: "https://x.com/NINJA____1/status/2138308738549416359"
   },
   {
     brand: "Google Labs",
@@ -209,6 +209,16 @@ const COLLABS = [
     logo: "https://pbs.twimg.com/profile_images/2122644436786327552/UV3GwRNm_200x200.jpg",
     copy: "OpenKodo Team Plan — per-member API keys, custom budgets, schedules & model limits in one workspace.",
     url: "https://x.com/NINJA____1/status/2135097300607553759"
+  },
+  {
+    brand: "Hydra Labs",
+    month: "Jan",
+    date: "Jan 2, 2027",
+    format: "Quote",
+    views: "157 Views",
+    logo: "https://pbs.twimg.com/profile_images/2098766677601325056/MScIuKIo_200x200.jpg",
+    copy: "HydraLabs permanent 65% off — $22 gives $28.60 in API credits & up to 1B tokens for $21.29 across 100+ models (GPT-6.3 Astra, Claude Opus 5.6, DeepSeek V4.1 Flash 1214).",
+    url: "https://x.com/NINJA____1/status/2139394553400705033"
   }
 ];
 
